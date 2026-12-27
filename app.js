@@ -928,7 +928,7 @@
         <div class="search-result-item" data-search-pick="${p.id}">
           <img src="${p.image}" alt="${escapeHtml(lp.locName)}" />
           <div>
-            <div style="font-family:${state.lang === "ne" ? "var(--font-ne)" : "var(--font-serif)"};font-style:${state.lang === "ne" ? "normal" : "italic"};font-size:${state.lang === "ne" ? "16px" : "19px"};font-weight:600;">${escapeHtml(lp.locName)}</div>
+            <div style="font-family:var(--font-serif);font-style:italic;font-size:19px;font-weight:600;">${escapeHtml(lp.locName)}</div>
             <div style="font-size:11.5px;color:var(--ink-muted);">${escapeHtml(p.sku)} • ${formatPrice(p.price)}</div>
           </div>
           <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-whatsapp-soft btn-sm" data-stop-card="true">
