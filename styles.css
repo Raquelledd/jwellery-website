@@ -1548,22 +1548,22 @@ html[lang="ne"] .detail-title {
   right: 22px;
   bottom: 22px;
   z-index: 55;
+  width: 54px;
+  height: 54px;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 18px;
-  border-radius: var(--radius-pill);
+  justify-content: center;
+  border-radius: 50%;
   background: var(--accent-wa);
   color: #fff;
   box-shadow: 0 12px 30px rgba(31, 107, 74, 0.36);
-  font-size: 12.5px;
-  font-weight: 500;
-  transition: transform var(--transition), background var(--transition);
+  transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
 }
 
 .floating-wa:hover {
   background: var(--accent-wa-hover);
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 14px 32px rgba(31, 107, 74, 0.44);
 }
 
 /* ---------- Modals & Side Drawers ---------- */
@@ -1970,11 +1970,9 @@ html[lang="ne"] .detail-title {
   .footer-top {
     grid-template-columns: 1fr;
   }
-  .floating-wa-label {
-    display: none;
-  }
   .floating-wa {
-    padding: 14px;
+    width: 50px;
+    height: 50px;
     right: 16px;
     bottom: 16px;
   }
