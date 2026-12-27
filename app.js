@@ -112,9 +112,9 @@
       return [
         `नमस्ते ${t("brand_name")}! म यस गहनाको बारेमा सोधपुछ गर्न चाहन्छु:`,
         `• गहना: ${lp.locName} (${product.sku})`,
-        `• साइज/विकल्प: ${size}`,
+        `• Size/विकल्प: ${size}`,
         `• मूल्य: ${formatPrice(product.price)}`,
-        `कृपया उपलब्धता र डेलिभरी जानकारी दिनुहोस्।`
+        `कृपया उपलब्धता र Delivery जानकारी दिनुहोस्।`
       ].join("\n");
     }
     return [
@@ -128,7 +128,7 @@
 
   function generalEnquiryMessage() {
     if (state.lang === "ne") {
-      return `नमस्ते ${t("brand_name")}! म तपाईंहरूको गहना कलेक्सन र उपलब्धता बारे जानकारी लिन चाहन्छु।`;
+      return `नमस्ते ${t("brand_name")}! म तपाईंहरूको गहना Collection र उपलब्धता बारे जानकारी लिन चाहन्छु।`;
     }
     return `Hello ${STORE_CONFIG.brandName}! I'd like to explore your jewellery collection and check availability.`;
   }
@@ -152,7 +152,7 @@
         `नमस्ते ${t("brand_name")}! म यी गहनाहरूको बारेमा सोधपुछ गर्न चाहन्छु:`,
         ...lines,
         `अनुमानित जम्मा: ${formatPrice(total)}`,
-        `कृपया उपलब्धता र डेलिभरी जानकारी दिनुहोस्।`
+        `कृपया उपलब्धता र Delivery जानकारी दिनुहोस्।`
       ].join("\n");
     }
     return [
@@ -281,7 +281,7 @@
     if (sizeGuideWa) {
       const msg =
         state.lang === "ne"
-          ? `नमस्ते ${t("brand_name")}! कृपया मलाई सही औँठी/बालाको साइज छान्न मद्दत गर्नुहोस्।`
+          ? `नमस्ते ${t("brand_name")}! कृपया मलाई सही औँठी/बालाको Size छान्न मद्दत गर्नुहोस्।`
           : `Hello ${STORE_CONFIG.brandName}! Could you help me find the right ring/bracelet size?`;
       sizeGuideWa.href = buildWhatsAppUrl(msg);
     }
@@ -412,7 +412,7 @@
     const waUrl = buildWhatsAppUrl(itemEnquiryMessage(p, state.spotlightSize));
     const skuNote =
       state.lang === "ne"
-        ? `SKU: ${p.sku} • स्वचालित व्हाट्सएप सन्देशमा तपाईंले छानेको साइज (${state.spotlightSize}) स्वतः समावेश हुन्छ।`
+        ? `SKU: ${p.sku} • स्वचालित WhatsApp सन्देशमा तपाईंले छानेको Size (${state.spotlightSize}) स्वतः समावेश हुन्छ।`
         : `SKU: ${p.sku} • Automated WhatsApp enquiry pre-fills your selected size (${state.spotlightSize}).`;
 
     info.innerHTML = `
@@ -624,7 +624,7 @@
     const gallery = p.gallery && p.gallery.length ? p.gallery : [p.image];
     const modalNote =
       state.lang === "ne"
-        ? `आधिकारिक व्हाट्सएप: <strong>${STORE_CONFIG.whatsappDisplay}</strong> • स्वचालित सन्देशमा गहना, SKU, साइज र मूल्य स्वतः समावेश हुन्छ।`
+        ? `आधिकारिक WhatsApp: <strong>${STORE_CONFIG.whatsappDisplay}</strong> • स्वचालित सन्देशमा गहना, SKU, Size र मूल्य स्वतः समावेश हुन्छ।`
         : `Official WhatsApp: <strong>${STORE_CONFIG.whatsappDisplay}</strong> • Automated short enquiry includes item, SKU, size &amp; price.`;
 
     container.innerHTML = `
@@ -770,7 +770,7 @@
       );
     } else {
       state.wishlist.push(id);
-      showToast(state.lang === "ne" ? `${lp.locName} सेभ गरियो` : `Saved ${p.name}`);
+      showToast(state.lang === "ne" ? `${lp.locName} Save गरियो` : `Saved ${p.name}`);
     }
     saveJSON(STORAGE_KEYS.wishlist, state.wishlist);
     updateBadges();
@@ -844,7 +844,7 @@
 
     sub.textContent =
       state.lang === "ne"
-        ? `${state.wishlist.length} सेभ गरिएको`
+        ? `${state.wishlist.length} Save गरिएको`
         : `${state.wishlist.length} saved`;
 
     if (!state.wishlist.length) {
