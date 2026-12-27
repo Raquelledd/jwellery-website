@@ -136,7 +136,7 @@ const PRODUCTS = [
   {
     id: "baroque-pearl-studs",
     sku: "MJ-ER-04",
-    name: "Baroque Pearl Studs",
+    name: "Baroque Pearl Drops",
     category: "earrings",
     collection: "Modern Baroque",
     price: 18500,
@@ -146,21 +146,21 @@ const PRODUCTS = [
     isOffer: false,
     featuredHero: false,
     lookbookFour: true,
-    shortDesc: "Luminous freshwater baroque pearl cradled inside liquid sterling silver.",
+    shortDesc: "Luminous freshwater baroque pearl suspended from a sculpted sterling silver hoop.",
     description:
-      "Each naturally unique baroque pearl is nestled in a sculptural mirror-polished silver cradle that hugs the lobe with editorial presence.",
+      "Each naturally unique baroque pearl drops gracefully from an organic mirror-polished silver hoop hugger for luminous everyday-to-evening poise.",
     image: "assets/detail-baroque-earring.jpg",
     gallery: [
       "assets/detail-baroque-earring.jpg",
       "assets/prod-morph-model.jpg"
     ],
-    sizes: ["One Size (22 mm)"],
-    defaultSize: "One Size (22 mm)",
+    sizes: ["One Size (32 mm)"],
+    defaultSize: "One Size (32 mm)",
     specs: {
       Material: "Freshwater Pearl & 925 Silver",
       Finish: "Natural Nacre Lustre",
       Plating: "Rhodium (Tarnish-Resistant)",
-      Closure: "Comfort Disc Post",
+      Closure: "Hinged Sculpted Hoop",
       Weight: "5.2 g per earring",
       Style: "Modern Heirloom"
     }
@@ -233,9 +233,9 @@ const PRODUCTS = [
   },
   {
     id: "the-morph-ring",
-    sku: "MJ-RG-07",
-    name: "The Morph Ring",
-    category: "rings",
+    sku: "MJ-NK-07",
+    name: "Sculpted Layered Pendants",
+    category: "necklaces",
     collection: "Sculptural Series",
     price: 17400,
     originalPrice: null,
@@ -244,24 +244,24 @@ const PRODUCTS = [
     isOffer: false,
     featuredHero: false,
     lookbookFour: true,
-    shortDesc: "Split-crest liquid silver twin contour ring designed to sit across two planes.",
+    shortDesc: "Dual layered sterling silver necklaces pairing a molten heart loop and teardrop pendant.",
     description:
-      "Sculpted organic twin lobes catch crisp studio highlights across the hand. Smooth contoured inner edges provide balanced all-day wearability.",
+      "Two fine adjustable sterling silver chains crafted to layer seamlessly — featuring an organic open heart pendant above a sculpted hollow teardrop charm.",
     image: "assets/detail-morph-ring.jpg",
     gallery: [
       "assets/detail-morph-ring.jpg",
       "assets/prod-morph-model.jpg",
       "assets/detail-baroque-earring.jpg"
     ],
-    sizes: ["15.5 mm", "16 mm", "16.5 mm", "17 mm"],
-    defaultSize: "16 mm",
+    sizes: ["16 in + 18 in", "17 in + 19 in", "18 in + 20 in"],
+    defaultSize: "16 in + 18 in",
     specs: {
       Material: "925 Sterling Silver",
-      Finish: "Liquid Satin-Gloss",
+      Finish: "High-Gloss Liquid Polish",
       Plating: "Rhodium (Tarnish-Resistant)",
-      Silhouette: "Twin Organic Crest",
-      Weight: "8.2 g",
-      Style: "Avant-Garde Statement"
+      "Set Includes": "2 Layered Silver Necklaces",
+      Weight: "7.8 g total",
+      Style: "Editorial Layering"
     }
   },
   {
@@ -375,20 +375,20 @@ const PRODUCTS = [
     isOffer: true,
     featuredHero: false,
     lookbookFour: false,
-    shortDesc: "Curated pairing of our Baroque Pearl Studs and The Morph Ring in gift box.",
+    shortDesc: "Curated pairing of our Baroque Pearl Drops and Sculpted Layered Pendants in gift box.",
     description:
-      "Presented in our signature velvet gift box, this collector pairing unites luminous freshwater baroque pearls with fluid sculptural sterling silver.",
+      "Presented in our signature velvet gift box, this collector pairing unites luminous freshwater baroque pearl drop earrings with our layered sculptural sterling silver necklaces.",
     image: "assets/prod-morph-model.jpg",
     gallery: [
       "assets/prod-morph-model.jpg",
       "assets/detail-baroque-earring.jpg",
       "assets/detail-morph-ring.jpg"
     ],
-    sizes: ["Ring 15.5 mm", "Ring 16 mm", "Ring 16.5 mm", "Ring 17 mm"],
-    defaultSize: "Ring 16 mm",
+    sizes: ["16 in + 18 in Set", "18 in + 20 in Set"],
+    defaultSize: "16 in + 18 in Set",
     specs: {
       Material: "Freshwater Pearl & 925 Silver",
-      "Set Includes": "Baroque Studs + Morph Ring",
+      "Set Includes": "Baroque Drops + Layered Pendants",
       Finish: "High-Gloss & Natural Nacre",
       Packaging: "Signature Velvet Keepsake Box",
       Care: "Polishing Cloth Included",
@@ -744,16 +744,16 @@ const PRODUCTS_NE = {
     }
   },
   "baroque-pearl-studs": {
-    name: "Baroque Pearl Studs",
+    name: "Baroque Pearl Drops",
     badge: "Signature",
-    shortDesc: "तरल चाँदीको Frame भित्र सजिएको चम्किलो प्राकृतिक Baroque मोती।",
+    shortDesc: "चाँदीको कलात्मक Hoop बाट झुन्डिएको चम्किलो प्राकृतिक Baroque मोती।",
     description:
-      "हरेक प्राकृतिक Baroque मोती अद्वितीय हुन्छ र उच्च चमकदार चाँदीको आधारमा आकर्षक रूपमा जडान गरिएको छ।",
+      "हरेक प्राकृतिक Baroque मोती अद्वितीय हुन्छ र उच्च चमकदार चाँदीको Hoop मा आकर्षक रूपमा जडान गरिएको छ।",
     specs: {
       सामग्री: "Freshwater Pearl र 925 Silver",
       Finish: "प्राकृतिक Nacre चमक",
       Plating: "Rhodium (कालो नपर्ने)",
-      Closure: "Comfort Disc Post",
+      Closure: "Hinged Sculpted Hoop",
       तौल: "प्रति कान 5.2 g",
       शैली: "आधुनिक Heirloom"
     }
@@ -789,18 +789,18 @@ const PRODUCTS_NE = {
     }
   },
   "the-morph-ring": {
-    name: "The Morph Ring",
+    name: "Sculpted Layered Pendants",
     badge: "सीमित",
-    shortDesc: "औँलाको दुवै सतहमा आकर्षक देखिने चम्किलो Liquid Silver औँठी।",
+    shortDesc: "Open Heart Loop र Teardrop Pendant सँगै Layer गरिएको चाँदीको हार Set।",
     description:
-      "High-Gloss Finish र चिकना भित्री किनारासहितको कलात्मक औँठी, जुन दिनभरि आरामदायी रूपमा लगाउन सकिन्छ।",
+      "दैनिक वा विशेष अवसरका लागि तयार पारिएको दुई Layered Sterling Silver Chain, जसमा Organic Heart Pendant र Hollow Teardrop Charm समावेश छन्।",
     specs: {
       धातु: "925 Sterling Silver",
-      Finish: "Liquid Satin-Gloss",
+      Finish: "High-Gloss Liquid Polish",
       Plating: "Rhodium (कालो नपर्ने)",
-      आकार: "Twin Organic Crest",
-      तौल: "8.2 g",
-      शैली: "Bold Statement"
+      "Set मा समावेश": "2 Layered Silver Necklaces",
+      तौल: "जम्मा 7.8 g",
+      शैली: "Editorial Layering"
     }
   },
   "wave-stacking-trio": {
@@ -851,12 +851,12 @@ const PRODUCTS_NE = {
   "aura-campaign-earring": {
     name: "Aura Baroque Set",
     badge: "Offer • सीमित",
-    shortDesc: "उपहार Box मा Baroque Pearl Studs र The Morph Ring को आकर्षक जोडी।",
+    shortDesc: "उपहार Box मा Baroque Pearl Drops र Sculpted Layered Pendants को आकर्षक जोडी।",
     description:
-      "हाम्रो Signature Velvet उपहार Box मा प्रस्तुत गरिएको यो Set मा चम्किलो Baroque मोती र कलात्मक चाँदीको औँठी समावेश छ।",
+      "हाम्रो Signature Velvet उपहार Box मा प्रस्तुत गरिएको यो Set मा चम्किलो Baroque Pearl Drops र Layered Sterling Silver हार समावेश छ।",
     specs: {
       सामग्री: "Freshwater Pearl र 925 Silver",
-      "Set मा समावेश": "Baroque Studs + Morph Ring",
+      "Set मा समावेश": "Baroque Drops + Layered Pendants",
       Finish: "High-Gloss & Natural Nacre",
       Packaging: "Signature Velvet Keepsake Box",
       Care: "Polishing Cloth सहित",
