@@ -1,5 +1,5 @@
 /* ============================================================
-   MELODY JEWELLERS — Interactive Frontend & WhatsApp Enquiry
+   MELODY JEWELLERS — Interactive Frontend, Bilingual (ENG/ने) & WhatsApp Enquiry
    ============================================================ */
 
 (function () {
@@ -7,10 +7,12 @@
 
   const STORAGE_KEYS = {
     bag: "melody_jewellers_bag_v1",
-    wishlist: "melody_jewellers_wishlist_v1"
+    wishlist: "melody_jewellers_wishlist_v1",
+    lang: "melody_jewellers_lang_v1"
   };
 
   const state = {
+    lang: loadLang(),
     heroIndex: 0,
     heroTimer: null,
     spotlightIndex: 0,
@@ -25,7 +27,16 @@
     wishlist: loadJSON(STORAGE_KEYS.wishlist, [])
   };
 
-  /* ---------------- Utilities ---------------- */
+  /* ---------------- Utilities & i18n ---------------- */
+  function loadLang() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.lang);
+      return saved === "ne" ? "ne" : "en";
+    } catch {
+      return "en";
+    }
+  }
+
   function loadJSON(key, fallback) {
     try {
       const raw = localStorage.getItem(key);
@@ -43,8 +54,51 @@
     }
   }
 
+  function t(key) {
+    return (UI_I18N[state.lang] && UI_I18N[state.lang][key]) || UI_I18N.en[key] || key;
+  }
+
+  function locProduct(p) {
+    if (!p) return null;
+    if (state.lang !== "ne") {
+      return {
+        ...p,
+        locName: p.name,
+        locCategory: p.category.charAt(0).toUpperCase() + p.category.slice(1),
+        locCollection: p.collection,
+        locBadge: p.badge,
+        locShortDesc: p.shortDesc,
+        locDescription: p.description,
+        locSpecs: p.specs
+      };
+    }
+    const ne = PRODUCTS_NE[p.id] || {};
+    return {
+      ...p,
+      locName: ne.name || p.name,
+      locCategory: CATEGORY_LABELS_NE[p.category] || p.category,
+      locCollection: COLLECTION_LABELS_NE[p.collection] || p.collection,
+      locBadge: ne.badge || p.badge,
+      locShortDesc: ne.shortDesc || p.shortDesc,
+      locDescription: ne.description || p.description,
+      locSpecs: ne.specs || p.specs
+    };
+  }
+
+  function locSlide(slide) {
+    if (state.lang !== "ne") return slide;
+    const ne = HERO_SLIDES_NE[slide.id] || {};
+    return {
+      ...slide,
+      title: ne.title || slide.title,
+      description: ne.description || slide.description,
+      ctaLabel: ne.ctaLabel || slide.ctaLabel
+    };
+  }
+
   function formatPrice(amount) {
-    return `${STORE_CONFIG.currencySymbol} ${Number(amount).toLocaleString("en-IN")}`;
+    const symbol = t("currency") || STORE_CONFIG.currencySymbol;
+    return `${symbol} ${Number(amount).toLocaleString("en-IN")}`;
   }
 
   function buildWhatsAppUrl(message) {
@@ -52,7 +106,17 @@
   }
 
   function itemEnquiryMessage(product, selectedSize) {
+    const lp = locProduct(product);
     const size = selectedSize || product.defaultSize || product.sizes[0] || "Standard";
+    if (state.lang === "ne") {
+      return [
+        `नमस्ते ${t("brand_name")}! म यस गहनाको बारेमा सोधपुछ गर्न चाहन्छु:`,
+        `• गहना: ${lp.locName} (${product.sku})`,
+        `• साइज/विकल्प: ${size}`,
+        `• मूल्य: ${formatPrice(product.price)}`,
+        `कृपया उपलब्धता र डेलिभरी जानकारी दिनुहोस्।`
+      ].join("\n");
+    }
     return [
       `Hello ${STORE_CONFIG.brandName}! I'd like to enquire about:`,
       `• Item: ${product.name} (${product.sku})`,
@@ -63,20 +127,34 @@
   }
 
   function generalEnquiryMessage() {
+    if (state.lang === "ne") {
+      return `नमस्ते ${t("brand_name")}! म तपाईंहरूको गहना कलेक्सन र उपलब्धता बारे जानकारी लिन चाहन्छु।`;
+    }
     return `Hello ${STORE_CONFIG.brandName}! I'd like to explore your jewellery collection and check availability.`;
   }
 
   function bagEnquiryMessage() {
     if (!state.bag.length) return generalEnquiryMessage();
     let total = 0;
-    const lines = state.bag.map((entry, idx) => {
-      const p = getProduct(entry.id);
-      if (!p) return "";
-      const sub = p.price * entry.qty;
-      total += sub;
-      return `${idx + 1}. ${p.name} (${p.sku}) – ${entry.size} × ${entry.qty} – ${formatPrice(sub)}`;
-    }).filter(Boolean);
+    const lines = state.bag
+      .map((entry, idx) => {
+        const p = getProduct(entry.id);
+        if (!p) return "";
+        const lp = locProduct(p);
+        const sub = p.price * entry.qty;
+        total += sub;
+        return `${idx + 1}. ${lp.locName} (${p.sku}) – ${entry.size} × ${entry.qty} – ${formatPrice(sub)}`;
+      })
+      .filter(Boolean);
 
+    if (state.lang === "ne") {
+      return [
+        `नमस्ते ${t("brand_name")}! म यी गहनाहरूको बारेमा सोधपुछ गर्न चाहन्छु:`,
+        ...lines,
+        `अनुमानित जम्मा: ${formatPrice(total)}`,
+        `कृपया उपलब्धता र डेलिभरी जानकारी दिनुहोस्।`
+      ].join("\n");
+    }
     return [
       `Hello ${STORE_CONFIG.brandName}! I'd like to enquire about these pieces:`,
       ...lines,
@@ -134,6 +212,62 @@
     }
   }
 
+  /* ---------------- Static Text & Language Switch ---------------- */
+  function applyStaticTranslations() {
+    document.documentElement.lang = state.lang;
+    document.title = t("page_title");
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n;
+      if (key) el.textContent = t(key);
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.dataset.i18nHtml;
+      if (key) el.innerHTML = t(key);
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.dataset.i18nPlaceholder;
+      if (key) el.placeholder = t(key);
+    });
+
+    document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+      const active = btn.dataset.langBtn === state.lang;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function setLanguage(lang, showNotice = true) {
+    const next = lang === "ne" ? "ne" : "en";
+    if (next === state.lang && showNotice) return;
+    state.lang = next;
+    try {
+      localStorage.setItem(STORAGE_KEYS.lang, next);
+    } catch {
+      // ignore storage errors
+    }
+
+    applyStaticTranslations();
+    initStaticLinks();
+    renderHeroCarousel();
+    renderHeroFeatured();
+    renderLookbookFour();
+    renderSpotlight();
+    renderCatalog();
+    renderBagDrawer();
+    renderWishlistDrawer();
+    refreshEnquiryItemOptions();
+    if (window._updateEnquiryPreview) window._updateEnquiryPreview();
+    if (state.modalProductId) renderProductModal();
+    if (!document.getElementById("searchModal").hidden) {
+      const q = document.getElementById("globalSearchInput")?.value || "";
+      renderGlobalSearchResults(q);
+    }
+    if (showNotice) showToast(t("toast_lang_switched"));
+  }
+
   /* ---------------- Static WhatsApp Links ---------------- */
   function initStaticLinks() {
     const defaultWa = buildWhatsAppUrl(generalEnquiryMessage());
@@ -145,9 +279,11 @@
 
     const sizeGuideWa = document.getElementById("sizeGuideWaLink");
     if (sizeGuideWa) {
-      sizeGuideWa.href = buildWhatsAppUrl(
-        `Hello ${STORE_CONFIG.brandName}! Could you help me find the right ring/bracelet size?`
-      );
+      const msg =
+        state.lang === "ne"
+          ? `नमस्ते ${t("brand_name")}! कृपया मलाई सही औँठी/बालाको साइज छान्न मद्दत गर्नुहोस्।`
+          : `Hello ${STORE_CONFIG.brandName}! Could you help me find the right ring/bracelet size?`;
+      sizeGuideWa.href = buildWhatsAppUrl(msg);
     }
   }
 
@@ -157,8 +293,9 @@
     const dots = document.getElementById("heroDots");
     if (!track || !dots) return;
 
-    track.innerHTML = HERO_SLIDES.map(
-      (slide, i) => `
+    track.innerHTML = HERO_SLIDES.map((rawSlide, i) => {
+      const slide = locSlide(rawSlide);
+      return `
       <article class="hero-slide ${i === state.heroIndex ? "active" : ""}" data-slide="${i}">
         <img src="${slide.image}" alt="${escapeHtml(slide.title)}" />
         <div class="hero-slide-content">
@@ -166,8 +303,8 @@
           <p class="hero-slide-desc">${escapeHtml(slide.description)}</p>
           <a href="#catalog" class="hero-slide-cta" data-filter-link="${slide.filter}">${escapeHtml(slide.ctaLabel)}</a>
         </div>
-      </article>`
-    ).join("");
+      </article>`;
+    }).join("");
 
     dots.innerHTML = HERO_SLIDES.map(
       (_, i) =>
@@ -199,19 +336,20 @@
 
     pair.innerHTML = items
       .map((p) => {
+        const lp = locProduct(p);
         const waUrl = buildWhatsAppUrl(itemEnquiryMessage(p));
         return `
         <article class="featured-card" data-open-product="${p.id}">
           <div class="featured-card-media">
-            <img src="${p.image}" alt="${escapeHtml(p.name)}" />
+            <img src="${p.image}" alt="${escapeHtml(lp.locName)}" />
           </div>
           <div class="featured-card-body">
-            <h3 class="featured-card-title">${escapeHtml(p.name)}</h3>
-            <p class="featured-card-desc">${escapeHtml(p.shortDesc)}</p>
+            <h3 class="featured-card-title">${escapeHtml(lp.locName)}</h3>
+            <p class="featured-card-desc">${escapeHtml(lp.locShortDesc)}</p>
             <div class="featured-card-foot">
               <span class="price-text">${formatPrice(p.price)}</span>
-              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-whatsapp-soft btn-sm" data-stop-card="true" title="Enquire about ${escapeHtml(p.name)} on WhatsApp">
-                ${waIconSvg(14)} Enquire
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-whatsapp-soft btn-sm" data-stop-card="true" title="${escapeHtml(t("wa_enquiry_btn"))}">
+                ${waIconSvg(14)} ${escapeHtml(t("enquire_short"))}
               </a>
             </div>
           </div>
@@ -227,15 +365,16 @@
 
     grid.innerHTML = items
       .map((p) => {
+        const lp = locProduct(p);
         const waUrl = buildWhatsAppUrl(itemEnquiryMessage(p));
         return `
         <article class="mini-card" data-open-product="${p.id}">
           <div class="mini-card-media">
-            <img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy" />
+            <img src="${p.image}" alt="${escapeHtml(lp.locName)}" loading="lazy" />
           </div>
           <div class="mini-card-footer">
-            <h3 class="mini-card-title">${escapeHtml(p.name)}</h3>
-            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="mini-wa-btn" data-stop-card="true" aria-label="WhatsApp enquiry for ${escapeHtml(p.name)}" title="Quick WhatsApp Enquiry">
+            <h3 class="mini-card-title">${escapeHtml(lp.locName)}</h3>
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="mini-wa-btn" data-stop-card="true" aria-label="${escapeHtml(t("wa_enquiry_btn"))} - ${escapeHtml(lp.locName)}" title="${escapeHtml(t("wa_enquiry_btn"))}">
               ${waIconSvg(15)}
             </a>
           </div>
@@ -247,6 +386,7 @@
   /* ---------------- Panel 3 Spotlight Split Section ---------------- */
   function renderSpotlight() {
     const p = getSpotlightProduct();
+    const lp = locProduct(p);
     if (!state.spotlightSize) {
       state.spotlightSize = p.defaultSize || p.sizes[0];
     }
@@ -257,42 +397,46 @@
     if (!mainImg || !thumbs || !info) return;
 
     mainImg.src = p.gallery[state.spotlightIndex] || p.image;
-    mainImg.alt = `${p.name} view ${state.spotlightIndex + 1}`;
+    mainImg.alt = `${lp.locName} ${state.spotlightIndex + 1}`;
 
     thumbs.innerHTML = p.gallery
       .map(
         (src, idx) => `
       <button type="button" class="thumb-btn ${idx === state.spotlightIndex ? "active" : ""}" data-spot-thumb="${idx}" aria-label="View image ${idx + 1}">
-        <img src="${src}" alt="${escapeHtml(p.name)} thumbnail ${idx + 1}" />
+        <img src="${src}" alt="${escapeHtml(lp.locName)} ${idx + 1}" />
       </button>`
       )
       .join("");
 
     const saved = state.wishlist.includes(p.id);
     const waUrl = buildWhatsAppUrl(itemEnquiryMessage(p, state.spotlightSize));
+    const skuNote =
+      state.lang === "ne"
+        ? `SKU: ${p.sku} • स्वचालित व्हाट्सएप सन्देशमा तपाईंले छानेको साइज (${state.spotlightSize}) स्वतः समावेश हुन्छ।`
+        : `SKU: ${p.sku} • Automated WhatsApp enquiry pre-fills your selected size (${state.spotlightSize}).`;
 
     info.innerHTML = `
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="#catalog">Collections</a>
+        <a href="#catalog">${escapeHtml(t("breadcrumb_collections"))}</a>
         <span>›</span>
-        <span>${escapeHtml(p.collection)}</span>
+        <span>${escapeHtml(lp.locCollection)}</span>
         <span>›</span>
-        <span>${escapeHtml(p.category.charAt(0).toUpperCase() + p.category.slice(1))}</span>
+        <span>${escapeHtml(lp.locCategory)}</span>
       </nav>
 
       <div class="detail-header-row">
-        <h2 class="detail-title">${escapeHtml(p.name)}</h2>
-        <button type="button" class="wishlist-circle-btn ${saved ? "active" : ""}" data-toggle-wishlist="${p.id}" aria-label="Save ${escapeHtml(p.name)}">
+        <h2 class="detail-title">${escapeHtml(lp.locName)}</h2>
+        <button type="button" class="wishlist-circle-btn ${saved ? "active" : ""}" data-toggle-wishlist="${p.id}" aria-label="${escapeHtml(lp.locName)}">
           ${heartIconSvg(18)}
         </button>
       </div>
 
-      <p class="detail-desc">${escapeHtml(p.description)}</p>
+      <p class="detail-desc">${escapeHtml(lp.locDescription)}</p>
 
       <div class="size-section">
         <div class="size-label-row">
-          <span>Size</span>
-          <button type="button" class="text-link-btn" data-open-size-guide="true">What's my size</button>
+          <span>${escapeHtml(t("size_label"))}</span>
+          <button type="button" class="text-link-btn" data-open-size-guide="true">${escapeHtml(t("whats_my_size"))}</button>
         </div>
         <div class="size-pills">
           ${p.sizes
@@ -306,15 +450,13 @@
 
       <table class="spec-table">
         <tbody>
-          ${Object.entries(p.specs)
-            .map(
-              ([k, v]) => `<tr><th>${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`
-            )
+          ${Object.entries(lp.locSpecs)
+            .map(([k, v]) => `<tr><th>${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`)
             .join("")}
         </tbody>
       </table>
 
-      <div class="detail-sku-note">SKU: ${escapeHtml(p.sku)} • Automated WhatsApp enquiry pre-fills your selected size (${escapeHtml(state.spotlightSize)}).</div>
+      <div class="detail-sku-note">${escapeHtml(skuNote)}</div>
 
       <div class="detail-action-bar">
         <div>
@@ -322,9 +464,9 @@
           ${p.originalPrice ? `<span class="price-old">${formatPrice(p.originalPrice)}</span>` : ""}
         </div>
         <div class="detail-buttons">
-          <button type="button" class="btn-pill btn-outline" data-add-bag="${p.id}" data-bag-size="${escapeHtml(state.spotlightSize)}">Add to Bag</button>
+          <button type="button" class="btn-pill btn-outline" data-add-bag="${p.id}" data-bag-size="${escapeHtml(state.spotlightSize)}">${escapeHtml(t("add_to_bag"))}</button>
           <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-whatsapp-solid">
-            ${waIconSvg(16)} WhatsApp Enquiry
+            ${waIconSvg(16)} ${escapeHtml(t("wa_enquiry_btn"))}
           </a>
         </div>
       </div>
@@ -335,6 +477,8 @@
   function getFilteredProducts() {
     const q = state.searchQuery.trim().toLowerCase();
     let list = PRODUCTS.filter((p) => {
+      const lp = locProduct(p);
+      const ne = PRODUCTS_NE[p.id] || {};
       const matchesFilter =
         state.activeFilter === "all" ||
         (state.activeFilter === "bestseller" && p.isBestseller) ||
@@ -344,17 +488,22 @@
       const matchesSearch =
         !q ||
         p.name.toLowerCase().includes(q) ||
+        (ne.name || "").toLowerCase().includes(q) ||
         p.sku.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
+        lp.locCategory.toLowerCase().includes(q) ||
         p.collection.toLowerCase().includes(q) ||
-        p.shortDesc.toLowerCase().includes(q);
+        p.shortDesc.toLowerCase().includes(q) ||
+        (ne.shortDesc || "").toLowerCase().includes(q);
 
       return matchesFilter && matchesSearch;
     });
 
     if (state.sortBy === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
     if (state.sortBy === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
-    if (state.sortBy === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+    if (state.sortBy === "name") {
+      list = [...list].sort((a, b) => locProduct(a).locName.localeCompare(locProduct(b).locName));
+    }
     return list;
   }
 
@@ -364,46 +513,51 @@
     if (!grid || !meta) return;
 
     const list = getFilteredProducts();
-    meta.textContent = `Showing ${list.length} of ${PRODUCTS.length} creations`;
+    meta.textContent =
+      state.lang === "ne"
+        ? `जम्मा ${PRODUCTS.length} मध्ये ${list.length} गहनाहरू देखाइँदै`
+        : `Showing ${list.length} of ${PRODUCTS.length} creations`;
 
     if (!list.length) {
       grid.innerHTML = `
         <div class="empty-state">
-          <h3>No matching pieces found</h3>
-          <p>Try another keyword or clear your filter to browse our full display.</p>
-          <button type="button" class="btn-pill btn-dark btn-sm" id="resetCatalogBtn" style="margin-top:14px;">Show All Pieces</button>
+          <h3>${escapeHtml(t("empty_title"))}</h3>
+          <p>${escapeHtml(t("empty_desc"))}</p>
+          <button type="button" class="btn-pill btn-dark btn-sm" id="resetCatalogBtn" style="margin-top:14px;">${escapeHtml(t("show_all_btn"))}</button>
         </div>`;
       return;
     }
 
     grid.innerHTML = list
       .map((p) => {
+        const lp = locProduct(p);
         const saved = state.wishlist.includes(p.id);
         const waUrl = buildWhatsAppUrl(itemEnquiryMessage(p));
-        const specChip = p.specs.Material || p.collection;
+        const specEntries = Object.values(lp.locSpecs);
+        const specChip = specEntries[0] || lp.locCollection;
 
         return `
         <article class="product-card">
           <div class="product-media" data-open-product="${p.id}">
-            <img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy" />
+            <img src="${p.image}" alt="${escapeHtml(lp.locName)}" loading="lazy" />
             ${
-              p.badge
-                ? `<span class="card-badge ${p.isOffer ? "offer" : ""}">${escapeHtml(p.badge)}</span>`
+              lp.locBadge
+                ? `<span class="card-badge ${p.isOffer ? "offer" : ""}">${escapeHtml(lp.locBadge)}</span>`
                 : ""
             }
-            <button type="button" class="card-wishlist-btn ${saved ? "active" : ""}" data-toggle-wishlist="${p.id}" data-stop-card="true" aria-label="Save ${escapeHtml(p.name)}">
+            <button type="button" class="card-wishlist-btn ${saved ? "active" : ""}" data-toggle-wishlist="${p.id}" data-stop-card="true" aria-label="${escapeHtml(lp.locName)}">
               ${heartIconSvg(16)}
             </button>
           </div>
 
           <div class="product-body">
             <div class="product-meta-row">
-              <span>${escapeHtml(p.category)}</span>
-              <span>${escapeHtml(p.collection)}</span>
+              <span>${escapeHtml(lp.locCategory)}</span>
+              <span>${escapeHtml(lp.locCollection)}</span>
             </div>
 
-            <h3 class="product-title" data-open-product="${p.id}">${escapeHtml(p.name)}</h3>
-            <p class="product-desc">${escapeHtml(p.shortDesc)}</p>
+            <h3 class="product-title" data-open-product="${p.id}">${escapeHtml(lp.locName)}</h3>
+            <p class="product-desc">${escapeHtml(lp.locShortDesc)}</p>
             <span class="product-spec-chip">${escapeHtml(specChip)}</span>
 
             <div class="product-price-row">
@@ -416,10 +570,10 @@
 
             <div class="product-actions">
               <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-whatsapp-solid btn-sm">
-                ${waIconSvg(14)} WhatsApp Enquiry
+                ${waIconSvg(14)} ${escapeHtml(t("wa_enquiry_btn"))}
               </a>
-              <button type="button" class="btn-pill btn-outline btn-sm" data-add-bag="${p.id}" title="Add to enquiry bag">
-                + Bag
+              <button type="button" class="btn-pill btn-outline btn-sm" data-add-bag="${p.id}" title="${escapeHtml(t("add_to_bag"))}">
+                ${escapeHtml(t("add_bag_short"))}
               </button>
             </div>
           </div>
@@ -464,14 +618,19 @@
     const container = document.getElementById("productModalContent");
     if (!p || !container) return;
 
+    const lp = locProduct(p);
     const saved = state.wishlist.includes(p.id);
     const waUrl = buildWhatsAppUrl(itemEnquiryMessage(p, state.modalSize));
     const gallery = p.gallery && p.gallery.length ? p.gallery : [p.image];
+    const modalNote =
+      state.lang === "ne"
+        ? `आधिकारिक व्हाट्सएप: <strong>${STORE_CONFIG.whatsappDisplay}</strong> • स्वचालित सन्देशमा गहना, SKU, साइज र मूल्य स्वतः समावेश हुन्छ।`
+        : `Official WhatsApp: <strong>${STORE_CONFIG.whatsappDisplay}</strong> • Automated short enquiry includes item, SKU, size &amp; price.`;
 
     container.innerHTML = `
       <div class="spotlight-gallery">
         <div class="spotlight-main-frame">
-          <img src="${gallery[state.modalImgIndex] || p.image}" alt="${escapeHtml(p.name)}" />
+          <img src="${gallery[state.modalImgIndex] || p.image}" alt="${escapeHtml(lp.locName)}" />
           ${
             gallery.length > 1
               ? `
@@ -491,7 +650,7 @@
                   .map(
                     (src, idx) => `
                   <button type="button" class="thumb-btn ${idx === state.modalImgIndex ? "active" : ""}" data-modal-thumb="${idx}">
-                    <img src="${src}" alt="${escapeHtml(p.name)} angle ${idx + 1}" />
+                    <img src="${src}" alt="${escapeHtml(lp.locName)} ${idx + 1}" />
                   </button>`
                   )
                   .join("")}
@@ -502,26 +661,26 @@
 
       <div class="spotlight-info">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <span>${escapeHtml(p.collection)}</span>
+          <span>${escapeHtml(lp.locCollection)}</span>
           <span>›</span>
-          <span>${escapeHtml(p.category.charAt(0).toUpperCase() + p.category.slice(1))}</span>
+          <span>${escapeHtml(lp.locCategory)}</span>
           <span>›</span>
           <span>${escapeHtml(p.sku)}</span>
         </nav>
 
         <div class="detail-header-row">
-          <h2 class="detail-title">${escapeHtml(p.name)}</h2>
-          <button type="button" class="wishlist-circle-btn ${saved ? "active" : ""}" data-toggle-wishlist="${p.id}" aria-label="Save item">
+          <h2 class="detail-title">${escapeHtml(lp.locName)}</h2>
+          <button type="button" class="wishlist-circle-btn ${saved ? "active" : ""}" data-toggle-wishlist="${p.id}" aria-label="${escapeHtml(lp.locName)}">
             ${heartIconSvg(18)}
           </button>
         </div>
 
-        <p class="detail-desc">${escapeHtml(p.description)}</p>
+        <p class="detail-desc">${escapeHtml(lp.locDescription)}</p>
 
         <div class="size-section">
           <div class="size-label-row">
-            <span>Size / Option</span>
-            <button type="button" class="text-link-btn" data-open-size-guide="true">What's my size</button>
+            <span>${escapeHtml(t("size_option_label"))}</span>
+            <button type="button" class="text-link-btn" data-open-size-guide="true">${escapeHtml(t("whats_my_size"))}</button>
           </div>
           <div class="size-pills">
             ${p.sizes
@@ -535,13 +694,13 @@
 
         <table class="spec-table">
           <tbody>
-            ${Object.entries(p.specs)
+            ${Object.entries(lp.locSpecs)
               .map(([k, v]) => `<tr><th>${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`)
               .join("")}
           </tbody>
         </table>
 
-        <div class="detail-sku-note">Official WhatsApp: <strong>${STORE_CONFIG.whatsappDisplay}</strong> • Automated short enquiry includes item, SKU, size &amp; price.</div>
+        <div class="detail-sku-note">${modalNote}</div>
 
         <div class="detail-action-bar">
           <div>
@@ -549,9 +708,9 @@
             ${p.originalPrice ? `<span class="price-old">${formatPrice(p.originalPrice)}</span>` : ""}
           </div>
           <div class="detail-buttons">
-            <button type="button" class="btn-pill btn-outline" data-add-bag="${p.id}" data-bag-size="${escapeHtml(state.modalSize)}">Add to Bag</button>
+            <button type="button" class="btn-pill btn-outline" data-add-bag="${p.id}" data-bag-size="${escapeHtml(state.modalSize)}">${escapeHtml(t("add_to_bag"))}</button>
             <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-whatsapp-solid">
-              ${waIconSvg(16)} Enquire on WhatsApp
+              ${waIconSvg(16)} ${escapeHtml(t("wa_enquire_full"))}
             </a>
           </div>
         </div>
@@ -580,6 +739,7 @@
   function addToBag(id, sizeOverride) {
     const p = getProduct(id);
     if (!p) return;
+    const lp = locProduct(p);
     const size = sizeOverride || p.defaultSize || p.sizes[0] || "Standard";
     const existing = state.bag.find((item) => item.id === id && item.size === size);
     if (existing) {
@@ -590,18 +750,27 @@
     saveJSON(STORAGE_KEYS.bag, state.bag);
     updateBadges();
     renderBagDrawer();
-    showToast(`${p.name} (${size}) added to enquiry bag`);
+    showToast(
+      state.lang === "ne"
+        ? `${lp.locName} (${size}) झोलामा थपियो`
+        : `${p.name} (${size}) added to enquiry bag`
+    );
   }
 
   function toggleWishlist(id) {
     const p = getProduct(id);
     if (!p) return;
+    const lp = locProduct(p);
     if (state.wishlist.includes(id)) {
       state.wishlist = state.wishlist.filter((x) => x !== id);
-      showToast(`Removed ${p.name} from saved pieces`);
+      showToast(
+        state.lang === "ne"
+          ? `${lp.locName} मन परेको सूचीबाट हटाइयो`
+          : `Removed ${p.name} from saved pieces`
+      );
     } else {
       state.wishlist.push(id);
-      showToast(`Saved ${p.name}`);
+      showToast(state.lang === "ne" ? `${lp.locName} सेभ गरियो` : `Saved ${p.name}`);
     }
     saveJSON(STORAGE_KEYS.wishlist, state.wishlist);
     updateBadges();
@@ -618,10 +787,13 @@
     if (!body || !foot || !sub) return;
 
     const count = state.bag.reduce((sum, x) => sum + x.qty, 0);
-    sub.textContent = `${count} ${count === 1 ? "piece" : "pieces"} selected`;
+    sub.textContent =
+      state.lang === "ne"
+        ? `${count} गहना छानिएको`
+        : `${count} ${count === 1 ? "piece" : "pieces"} selected`;
 
     if (!state.bag.length) {
-      body.innerHTML = `<div class="drawer-empty">Your enquiry bag is empty.<br/>Tap <strong>+ Bag</strong> on any piece to shortlist multiple items and send one combined WhatsApp enquiry.</div>`;
+      body.innerHTML = `<div class="drawer-empty">${t("bag_empty_html")}</div>`;
       foot.innerHTML = "";
       return;
     }
@@ -631,12 +803,13 @@
       .map((entry, idx) => {
         const p = getProduct(entry.id);
         if (!p) return "";
+        const lp = locProduct(p);
         total += p.price * entry.qty;
         return `
         <div class="drawer-item">
-          <img src="${p.image}" alt="${escapeHtml(p.name)}" />
+          <img src="${p.image}" alt="${escapeHtml(lp.locName)}" />
           <div>
-            <div class="drawer-item-title">${escapeHtml(p.name)}</div>
+            <div class="drawer-item-title">${escapeHtml(lp.locName)}</div>
             <div class="drawer-item-meta">${escapeHtml(p.sku)} • ${escapeHtml(entry.size)} • ${formatPrice(p.price)}</div>
             <div class="drawer-item-controls">
               <div class="qty-stepper">
@@ -644,7 +817,7 @@
                 <span>${entry.qty}</span>
                 <button type="button" data-bag-qty="${idx}" data-delta="1" aria-label="Increase quantity">+</button>
               </div>
-              <button type="button" class="text-link-btn" data-bag-remove="${idx}">Remove</button>
+              <button type="button" class="text-link-btn" data-bag-remove="${idx}">${escapeHtml(t("remove_btn"))}</button>
             </div>
           </div>
         </div>`;
@@ -654,13 +827,13 @@
     const waUrl = buildWhatsAppUrl(bagEnquiryMessage());
     foot.innerHTML = `
       <div class="drawer-total-row">
-        <span class="drawer-total-label">Estimated Total</span>
+        <span class="drawer-total-label">${escapeHtml(t("estimated_total"))}</span>
         <span class="drawer-total-value">${formatPrice(total)}</span>
       </div>
       <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-whatsapp-solid btn-full" style="margin-bottom:8px;">
-        ${waIconSvg(16)} Send Bag Enquiry on WhatsApp
+        ${waIconSvg(16)} ${escapeHtml(t("send_bag_wa"))}
       </a>
-      <button type="button" class="btn-pill btn-outline btn-full btn-sm" id="copyBagMessageBtn">Copy Automated Enquiry Text</button>
+      <button type="button" class="btn-pill btn-outline btn-full btn-sm" id="copyBagMessageBtn">${escapeHtml(t("copy_bag_msg"))}</button>
     `;
   }
 
@@ -669,9 +842,13 @@
     const sub = document.getElementById("wishlistSubCount");
     if (!body || !sub) return;
 
-    sub.textContent = `${state.wishlist.length} saved`;
+    sub.textContent =
+      state.lang === "ne"
+        ? `${state.wishlist.length} सेभ गरिएको`
+        : `${state.wishlist.length} saved`;
+
     if (!state.wishlist.length) {
-      body.innerHTML = `<div class="drawer-empty">No saved pieces yet.<br/>Tap the heart icon on any creation to keep it here.</div>`;
+      body.innerHTML = `<div class="drawer-empty">${t("wish_empty_html")}</div>`;
       return;
     }
 
@@ -679,19 +856,20 @@
       .map((id) => {
         const p = getProduct(id);
         if (!p) return "";
+        const lp = locProduct(p);
         const waUrl = buildWhatsAppUrl(itemEnquiryMessage(p));
         return `
         <div class="drawer-item">
-          <img src="${p.image}" alt="${escapeHtml(p.name)}" />
+          <img src="${p.image}" alt="${escapeHtml(lp.locName)}" />
           <div>
-            <div class="drawer-item-title">${escapeHtml(p.name)}</div>
+            <div class="drawer-item-title">${escapeHtml(lp.locName)}</div>
             <div class="drawer-item-meta">${formatPrice(p.price)} • ${escapeHtml(p.sku)}</div>
             <div class="drawer-item-controls" style="flex-wrap:wrap;">
               <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-whatsapp-soft btn-sm">
-                ${waIconSvg(12)} Enquire
+                ${waIconSvg(12)} ${escapeHtml(t("enquire_short"))}
               </a>
-              <button type="button" class="btn-pill btn-outline btn-sm" data-add-bag="${p.id}">+ Bag</button>
-              <button type="button" class="text-link-btn" data-toggle-wishlist="${p.id}">Remove</button>
+              <button type="button" class="btn-pill btn-outline btn-sm" data-add-bag="${p.id}">${escapeHtml(t("add_bag_short"))}</button>
+              <button type="button" class="text-link-btn" data-toggle-wishlist="${p.id}">${escapeHtml(t("remove_btn"))}</button>
             </div>
           </div>
         </div>`;
@@ -717,33 +895,44 @@
     const box = document.getElementById("globalSearchResults");
     if (!box) return;
     const q = query.trim().toLowerCase();
-    const matches = PRODUCTS.filter(
-      (p) =>
+    const matches = PRODUCTS.filter((p) => {
+      const lp = locProduct(p);
+      const ne = PRODUCTS_NE[p.id] || {};
+      return (
         !q ||
         p.name.toLowerCase().includes(q) ||
+        (ne.name || "").toLowerCase().includes(q) ||
         p.sku.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
+        lp.locCategory.toLowerCase().includes(q) ||
         p.collection.toLowerCase().includes(q) ||
-        p.shortDesc.toLowerCase().includes(q)
-    ).slice(0, 6);
+        p.shortDesc.toLowerCase().includes(q) ||
+        (ne.shortDesc || "").toLowerCase().includes(q)
+      );
+    }).slice(0, 6);
 
     if (!matches.length) {
-      box.innerHTML = `<div class="drawer-empty">No jewellery found for “${escapeHtml(query)}”.</div>`;
+      const msg =
+        state.lang === "ne"
+          ? `“${escapeHtml(query)}” को लागि कुनै गहना भेटिएन।`
+          : `No jewellery found for “${escapeHtml(query)}”.`;
+      box.innerHTML = `<div class="drawer-empty">${msg}</div>`;
       return;
     }
 
     box.innerHTML = matches
       .map((p) => {
+        const lp = locProduct(p);
         const waUrl = buildWhatsAppUrl(itemEnquiryMessage(p));
         return `
         <div class="search-result-item" data-search-pick="${p.id}">
-          <img src="${p.image}" alt="${escapeHtml(p.name)}" />
+          <img src="${p.image}" alt="${escapeHtml(lp.locName)}" />
           <div>
-            <div style="font-family:var(--font-serif);font-style:italic;font-size:19px;font-weight:600;">${escapeHtml(p.name)}</div>
+            <div style="font-family:${state.lang === "ne" ? "var(--font-ne)" : "var(--font-serif)"};font-style:${state.lang === "ne" ? "normal" : "italic"};font-size:${state.lang === "ne" ? "16px" : "19px"};font-weight:600;">${escapeHtml(lp.locName)}</div>
             <div style="font-size:11.5px;color:var(--ink-muted);">${escapeHtml(p.sku)} • ${formatPrice(p.price)}</div>
           </div>
           <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-whatsapp-soft btn-sm" data-stop-card="true">
-            ${waIconSvg(13)} Enquire
+            ${waIconSvg(13)} ${escapeHtml(t("enquire_short"))}
           </a>
         </div>`;
       })
@@ -751,6 +940,19 @@
   }
 
   /* ---------------- Custom Short WhatsApp Enquiry Composer ---------------- */
+  function refreshEnquiryItemOptions() {
+    const itemSelect = document.getElementById("enqItem");
+    if (!itemSelect) return;
+    const prevValue = itemSelect.value;
+    itemSelect.innerHTML =
+      `<option value="">${escapeHtml(t("enq_item_general"))}</option>` +
+      PRODUCTS.map((p) => {
+        const lp = locProduct(p);
+        return `<option value="${p.id}">${escapeHtml(lp.locName)} (${p.sku}) – ${formatPrice(p.price)}</option>`;
+      }).join("");
+    itemSelect.value = prevValue;
+  }
+
   function initEnquiryComposer() {
     const itemSelect = document.getElementById("enqItem");
     const nameInput = document.getElementById("enqName");
@@ -760,15 +962,31 @@
     const form = document.getElementById("customEnquiryForm");
     if (!itemSelect || !preview || !form) return;
 
-    itemSelect.innerHTML += PRODUCTS.map(
-      (p) => `<option value="${p.id}">${escapeHtml(p.name)} (${p.sku}) – ${formatPrice(p.price)}</option>`
-    ).join("");
+    refreshEnquiryItemOptions();
+
+    function getLocalizedTopicLabel() {
+      const selectedOpt = topicSelect.options[topicSelect.selectedIndex];
+      return selectedOpt ? selectedOpt.textContent.trim() : topicSelect.value;
+    }
 
     function buildCustomText() {
       const name = nameInput.value.trim();
-      const topic = topicSelect.value;
+      const topic = getLocalizedTopicLabel();
       const product = getProduct(itemSelect.value);
+      const lp = product ? locProduct(product) : null;
       const note = noteInput.value.trim();
+
+      if (state.lang === "ne") {
+        const lines = [`नमस्ते ${t("brand_name")}!`];
+        if (name) lines.push(`नाम: ${name}`);
+        lines.push(`सोधपुछ: ${topic}`);
+        if (product) {
+          lines.push(`गहना: ${lp.locName} (${product.sku}) – ${formatPrice(product.price)}`);
+        }
+        if (note) lines.push(`नोट: ${note}`);
+        lines.push(`कृपया समय मिलाएर विस्तृत जानकारी दिनुहोस्।`);
+        return lines.join("\n");
+      }
 
       const lines = [`Hello ${STORE_CONFIG.brandName}!`];
       if (name) lines.push(`Name: ${name}`);
@@ -785,6 +1003,8 @@
       preview.textContent = buildCustomText();
     }
 
+    window._updateEnquiryPreview = updatePreview;
+
     [nameInput, topicSelect, itemSelect, noteInput].forEach((el) => {
       el.addEventListener("input", updatePreview);
       el.addEventListener("change", updatePreview);
@@ -793,11 +1013,11 @@
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       window.open(buildWhatsAppUrl(buildCustomText()), "_blank", "noopener,noreferrer");
-      showToast("Opening WhatsApp enquiry...");
+      showToast(t("toast_opening_wa"));
     });
 
     document.getElementById("copyPreviewBtn")?.addEventListener("click", () => {
-      copyText(buildCustomText(), "Automated enquiry copied!");
+      copyText(buildCustomText(), t("toast_copied_enq"));
     });
 
     updatePreview();
@@ -846,7 +1066,7 @@
 
     // Copy Phone Number
     document.getElementById("copyPhoneBtn")?.addEventListener("click", () => {
-      copyText(STORE_CONFIG.whatsappDisplay, "Copied 9841212620");
+      copyText(STORE_CONFIG.whatsappDisplay, t("toast_copied_phone"));
     });
 
     // Search Modal
@@ -915,6 +1135,13 @@
 
     // Global delegated clicks
     document.addEventListener("click", (e) => {
+      // Language toggle buttons (ENG / ने)
+      const langBtn = e.target.closest("[data-lang-btn]");
+      if (langBtn) {
+        setLanguage(langBtn.dataset.langBtn, true);
+        return;
+      }
+
       // Allow direct WhatsApp links inside cards without opening quick view
       if (e.target.closest("[data-stop-card]")) {
         return;
@@ -1016,7 +1243,7 @@
       }
 
       if (e.target.id === "copyBagMessageBtn") {
-        copyText(bagEnquiryMessage(), "Combined bag enquiry copied!");
+        copyText(bagEnquiryMessage(), t("toast_copied_bag"));
         return;
       }
 
@@ -1044,6 +1271,7 @@
 
   /* ---------------- Boot ---------------- */
   function init() {
+    applyStaticTranslations();
     initStaticLinks();
     renderHeroCarousel();
     renderHeroFeatured();

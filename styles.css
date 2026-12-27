@@ -28,7 +28,8 @@
   --accent-wa-soft: #e6f2ec;
 
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ne: "Noto Sans Devanagari", "Inter", sans-serif;
 
   --radius-panel: 26px;
   --radius-card: 14px;
@@ -211,6 +212,111 @@ a {
   align-items: center;
   gap: 8px;
   justify-self: end;
+}
+
+/* ---------- Bilingual Language Toggle (ENG | ने) ---------- */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-well);
+  margin-right: 2px;
+}
+
+.lang-btn {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+  transition: background var(--transition), color var(--transition);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.lang-btn:hover {
+  color: var(--ink-primary);
+}
+
+.lang-btn.active {
+  background: var(--accent-burgundy);
+  color: #faf8f6;
+}
+
+.lang-toggle-drawer {
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 4px;
+}
+
+.lang-toggle-drawer .lang-btn {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+/* ---------- Nepali (Devanagari) Typography Refinements ---------- */
+html[lang="ne"] body {
+  font-family: var(--font-ne);
+  line-height: 1.62;
+}
+
+html[lang="ne"] .serif-italic,
+html[lang="ne"] .brand-logo,
+html[lang="ne"] .hero-slide-title,
+html[lang="ne"] .featured-card-title,
+html[lang="ne"] .mini-card-title,
+html[lang="ne"] .detail-title,
+html[lang="ne"] .product-title,
+html[lang="ne"] .service-card h3,
+html[lang="ne"] .mobile-nav-links,
+html[lang="ne"] .drawer-item-title,
+html[lang="ne"] .empty-state h3 {
+  font-family: var(--font-ne);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+html[lang="ne"] .brand-logo {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+html[lang="ne"] .campaign-title {
+  line-height: 1.15;
+}
+
+html[lang="ne"] .eyebrow,
+html[lang="ne"] .card-badge,
+html[lang="ne"] .product-meta-row,
+html[lang="ne"] .field-group label,
+html[lang="ne"] .footer-links-col h4,
+html[lang="ne"] .size-table th {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+html[lang="ne"] .nav-group {
+  gap: 16px;
+  font-size: 12px;
+}
+
+html[lang="ne"] .detail-title {
+  line-height: 1.18;
+}
+
+html[lang="ne"] .featured-card-title,
+html[lang="ne"] .product-title {
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+html[lang="ne"] .mini-card-title {
+  font-size: 16px;
+  line-height: 1.3;
 }
 
 .icon-btn {
@@ -1831,6 +1937,10 @@ a {
   }
   .site-header {
     grid-template-columns: auto 1fr auto;
+  }
+  .lang-btn {
+    padding: 4px 8px;
+    font-size: 10px;
   }
   .spotlight-grid {
     grid-template-columns: 1fr;

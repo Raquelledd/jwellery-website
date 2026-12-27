@@ -396,3 +396,471 @@ const PRODUCTS = [
     }
   }
 ];
+
+/* ============================================================
+   BILINGUAL DICTIONARY — English (en) / नेपाली (ne)
+   Edit any label or product translation below.
+   ============================================================ */
+
+const UI_I18N = {
+  en: {
+    page_title: "Melody Jewellers — Sculptural Fine Jewellery",
+    brand_name: "Melody Jewellers",
+    currency: "Rs.",
+    announce_text: "Complimentary gift packaging & insured delivery",
+    announce_wa_label: "Official WhatsApp Enquiry:",
+    nav_catalog: "Catalog",
+    nav_offers: "Special Offers",
+    nav_bestsellers: "Bestsellers",
+    nav_collections: "Collections",
+    nav_stores: "Stores",
+    nav_delivery: "Delivery",
+    nav_contacts: "Contacts",
+    campaign_title_1: "Sculptural",
+    campaign_title_2: "elegance",
+    campaign_copy:
+      "Explore statement pieces where avant-garde design meets flawless craftsmanship. Order or enquire directly on WhatsApp.",
+    campaign_cta: "Discover More",
+    catalog_eyebrow: "Curated Display",
+    catalog_title_1: "Signature",
+    catalog_title_2: "Collection",
+    catalog_subtitle:
+      "Select any piece to inspect dimensions, choose your size, or tap WhatsApp to send an instant pre-filled enquiry to <strong>9841212620</strong>.",
+    filter_all: "All Pieces",
+    filter_rings: "Rings",
+    filter_earrings: "Earrings",
+    filter_necklaces: "Necklaces",
+    filter_bracelets: "Bracelets",
+    filter_bestseller: "Bestsellers",
+    filter_offers: "Special Offers",
+    catalog_search_ph: "Search piece or SKU...",
+    global_search_ph: "Search rings, earrings, pearl, gold, SKU...",
+    sort_featured: "Featured",
+    sort_price_asc: "Price: Low to High",
+    sort_price_desc: "Price: High to Low",
+    sort_name: "Name: A–Z",
+    concierge_eyebrow: "Boutique & Service",
+    concierge_title_1: "Visit or connect",
+    concierge_title_2: "with Melody Jewellers",
+    concierge_subtitle:
+      "Personal styling, custom sizing, gift wrapping, and bridal consultations — available in-store and directly over WhatsApp.",
+    service_1_title: "Flagship Showroom",
+    service_1_desc:
+      "Open Sunday – Friday, 10:30 AM – 7:00 PM. Private viewing available upon appointment.",
+    service_1_meta: "Complimentary sizing & polishing",
+    service_2_title: "Insured Delivery",
+    service_2_desc:
+      "Sealed luxury presentation box with doorstep delivery across major cities and safe courier dispatch.",
+    service_2_meta: "Free shipping above Rs. 20,000",
+    service_3_title: "Official WhatsApp Desk",
+    service_3_desc:
+      "Direct human assistance for stock checks, live videos, custom lengths, and fast order booking.",
+    copy_btn: "Copy",
+    composer_eyebrow: "Instant Automated Message",
+    composer_title_1: "Short",
+    composer_title_2: "WhatsApp Enquiry",
+    composer_desc:
+      "Fill in a few quick details below — we automatically draft a concise enquiry ready to send to <strong>9841212620</strong>.",
+    enq_name_label: "Your Name",
+    enq_name_ph: "e.g. Aarati Sharma",
+    enq_topic_label: "Enquiry Type",
+    topic_avail: "Availability & Price",
+    topic_custom: "Custom Size / Engraving",
+    topic_bridal: "Bridal / Gift Set",
+    topic_store: "Store Appointment",
+    topic_delivery: "Delivery Details",
+    enq_item_label: "Piece of Interest (Optional)",
+    enq_item_general: "General Enquiry",
+    enq_note_label: "Short Note (Optional)",
+    enq_note_ph: "e.g. Need size 16 mm by Friday for gifting",
+    preview_label: "Automated Message Preview",
+    copy_text_btn: "Copy Text",
+    composer_submit: "Send Automated Enquiry on WhatsApp",
+    footer_tagline:
+      "Contemporary sculptural jewellery crafted for luminous everyday elegance and unforgettable gifting.",
+    footer_shop: "Shop",
+    footer_all: "All Creations",
+    footer_care: "Care & Guide",
+    footer_duo: "Featured Duo Set",
+    footer_size_guide: "Ring Size Guide",
+    footer_contact: "Official Contact",
+    footer_wa: "WhatsApp: 9841212620",
+    footer_call: "Call: +977 984-1212620",
+    footer_hours: "Sun – Fri: 10:30 AM – 7:00 PM",
+    footer_copy: "© 2026 Melody Jewellers. All rights reserved.",
+    footer_note: "Handpicked designs • Instant WhatsApp enquiry",
+    floating_wa: "WhatsApp • 9841212620",
+    guide_eyebrow: "Fit Assistance",
+    guide_title_1: "Ring & Piece",
+    guide_title_2: "Size Guide",
+    guide_desc:
+      "Measure the inner diameter of a well-fitting ring in millimeters, or message us on WhatsApp <strong>9841212620</strong> for quick personal guidance.",
+    guide_col_dia: "Diameter (mm)",
+    guide_col_circ: "Circumference",
+    guide_col_us: "Standard US",
+    guide_col_note: "Fit Note",
+    guide_fit_1: "Slender / Pinky–Ring",
+    guide_fit_2: "Classic Standard",
+    guide_fit_3: "Popular Everyday Fit",
+    guide_fit_4: "Comfortable / Index",
+    guide_fit_5: "Relaxed Statement Fit",
+    guide_cta: "Ask Sizing Help on WhatsApp",
+    bag_title_1: "Enquiry",
+    bag_title_2: "Bag",
+    wish_title_1: "Saved",
+    wish_title_2: "Pieces",
+    breadcrumb_collections: "Collections",
+    size_label: "Size",
+    size_option_label: "Size / Option",
+    whats_my_size: "What's my size",
+    add_to_bag: "Add to Bag",
+    add_bag_short: "+ Bag",
+    enquire_short: "Enquire",
+    wa_enquiry_btn: "WhatsApp Enquiry",
+    wa_enquire_full: "Enquire on WhatsApp",
+    send_bag_wa: "Send Bag Enquiry on WhatsApp",
+    copy_bag_msg: "Copy Automated Enquiry Text",
+    estimated_total: "Estimated Total",
+    remove_btn: "Remove",
+    empty_title: "No matching pieces found",
+    empty_desc: "Try another keyword or clear your filter to browse our full display.",
+    show_all_btn: "Show All Pieces",
+    bag_empty_html:
+      "Your enquiry bag is empty.<br/>Tap <strong>+ Bag</strong> on any piece to shortlist multiple items and send one combined WhatsApp enquiry.",
+    wish_empty_html:
+      "No saved pieces yet.<br/>Tap the heart icon on any creation to keep it here.",
+    toast_copied_phone: "Copied 9841212620",
+    toast_copied_enq: "Automated enquiry copied!",
+    toast_copied_bag: "Combined bag enquiry copied!",
+    toast_opening_wa: "Opening WhatsApp enquiry...",
+    toast_lang_switched: "Switched to English"
+  },
+  ne: {
+    page_title: "मेलोडी ज्वेलर्स — आधुनिक कलात्मक गरगहना",
+    brand_name: "मेलोडी ज्वेलर्स",
+    currency: "रू",
+    announce_text: "निःशुल्क उपहार प्याकेजिङ र सुरक्षित डेलिभरी",
+    announce_wa_label: "आधिकारिक व्हाट्सएप सोधपुछ:",
+    nav_catalog: "कलेक्सन",
+    nav_offers: "विशेष अफर",
+    nav_bestsellers: "लोकप्रिय",
+    nav_collections: "सङ्ग्रह",
+    nav_stores: "स्टोर",
+    nav_delivery: "डेलिभरी",
+    nav_contacts: "सम्पर्क",
+    campaign_title_1: "शिल्पगत",
+    campaign_title_2: "सौन्दर्य",
+    campaign_copy:
+      "आधुनिक डिजाइन र उत्कृष्ट कालिगढीको संगम रहेका विशेष गहनाहरू हेर्नुहोस्। सीधै व्हाट्सएपमार्फत अर्डर वा सोधपुछ गर्नुहोस्।",
+    campaign_cta: "थप हेर्नुहोस्",
+    catalog_eyebrow: "विशेष प्रदर्शनी",
+    catalog_title_1: "सिग्नेचर",
+    catalog_title_2: "कलेक्सन",
+    catalog_subtitle:
+      "कुनै पनि गहनामा क्लिक गरी विवरण र साइज हेर्नुहोस्, वा सीधै <strong>9841212620</strong> मा व्हाट्सएप सोधपुछ पठाउनुहोस्।",
+    filter_all: "सबै गहना",
+    filter_rings: "औँठी",
+    filter_earrings: "कानको टप / झुम्का",
+    filter_necklaces: "हार / पेन्डेन्ट",
+    filter_bracelets: "बाला / कफ",
+    filter_bestseller: "लोकप्रिय",
+    filter_offers: "विशेष अफर",
+    catalog_search_ph: "गहना वा SKU खोज्नुहोस्...",
+    global_search_ph: "औँठी, झुम्का, मोती, चाँदी वा SKU खोज्नुहोस्...",
+    sort_featured: "मुख्य चयन",
+    sort_price_asc: "मूल्य: कम बाट धेरै",
+    sort_price_desc: "मूल्य: धेरै बाट कम",
+    sort_name: "नाम: A–Z",
+    concierge_eyebrow: "स्टोर तथा सेवा",
+    concierge_title_1: "भेट्नुहोस् वा जोडिनुहोस्",
+    concierge_title_2: "मेलोडी ज्वेलर्ससँग",
+    concierge_subtitle:
+      "व्यक्तिगत स्टाइल सल्लाह, कस्टम साइज, उपहार प्याकेजिङ र वैवाहिक परामर्श — स्टोरमा तथा सीधै व्हाट्सएपमा उपलब्ध।",
+    service_1_title: "मुख्य शोरूम",
+    service_1_desc:
+      "आइतबार – शुक्रबार, बिहान १०:३० – बेलुका ७:०० सम्म खुला। अपोइन्टमेन्ट लिएर निजी अवलोकन गर्न सकिन्छ।",
+    service_1_meta: "निःशुल्क साइज मिलाउने र पोलिसिङ",
+    service_2_title: "सुरक्षित डेलिभरी",
+    service_2_desc:
+      "सिल गरिएको आकर्षक उपहार बक्ससहित प्रमुख शहरहरूमा सुरक्षित डोरस्टेप र कुरियर डेलिभरी।",
+    service_2_meta: "रू २०,००० माथिको अर्डरमा निःशुल्क डेलिभरी",
+    service_3_title: "आधिकारिक व्हाट्सएप डेस्क",
+    service_3_desc:
+      "स्टक जानकारी, लाइभ भिडियो, कस्टम साइज र छिटो अर्डर बुकिङका लागि प्रत्यक्ष सहयोग।",
+    copy_btn: "कपी",
+    composer_eyebrow: "तत्काल स्वचालित सन्देश",
+    composer_title_1: "छोटो",
+    composer_title_2: "व्हाट्सएप सोधपुछ",
+    composer_desc:
+      "तलको सामान्य विवरण भर्नुहोस् — <strong>9841212620</strong> मा पठाउन मिल्ने छोटो सोधपुछ सन्देश स्वतः तयार हुन्छ।",
+    enq_name_label: "तपाईंको नाम",
+    enq_name_ph: "जस्तै: आरती शर्मा",
+    enq_topic_label: "सोधपुछको प्रकार",
+    topic_avail: "उपलब्धता र मूल्य",
+    topic_custom: "कस्टम साइज / नाम कुँदाउने",
+    topic_bridal: "ब्राइडल / उपहार सेट",
+    topic_store: "स्टोर अपोइन्टमेन्ट",
+    topic_delivery: "डेलिभरी जानकारी",
+    enq_item_label: "रुचाइएको गहना (ऐच्छिक)",
+    enq_item_general: "सामान्य सोधपुछ",
+    enq_note_label: "छोटो नोट (ऐच्छिक)",
+    enq_note_ph: "जस्तै: शुक्रबारसम्म उपहारको लागि १६ mm साइज चाहिन्छ",
+    preview_label: "स्वचालित सन्देश पूर्वावलोकन",
+    copy_text_btn: "टेक्स्ट कपी",
+    composer_submit: "व्हाट्सएपमा स्वचालित सोधपुछ पठाउनुहोस्",
+    footer_tagline:
+      "दैनिक सुन्दरता र अविस्मरणीय उपहारका लागि कलात्मक ढङ्गले तयार पारिएका आधुनिक गहनाहरू।",
+    footer_shop: "किनमेल",
+    footer_all: "सबै गहनाहरू",
+    footer_care: "हेरचाह र गाइड",
+    footer_duo: "विशेष डुओ सेट",
+    footer_size_guide: "औँठी साइज गाइड",
+    footer_contact: "आधिकारिक सम्पर्क",
+    footer_wa: "व्हाट्सएप: 9841212620",
+    footer_call: "फोन: +977 984-1212620",
+    footer_hours: "आइतबार – शुक्रबार: १०:३० – ७:००",
+    footer_copy: "© २०२६ मेलोडी ज्वेलर्स। सर्वाधिकार सुरक्षित।",
+    footer_note: "छानिएका डिजाइन • तत्काल व्हाट्सएप सोधपुछ",
+    floating_wa: "व्हाट्सएप • 9841212620",
+    guide_eyebrow: "साइज सहायता",
+    guide_title_1: "औँठी तथा गहना",
+    guide_title_2: "साइज गाइड",
+    guide_desc:
+      "मिल्ने औँठीको भित्री व्यास मिलिमिटरमा नाप्नुहोस्, वा व्यक्तिगत सहयोगको लागि व्हाट्सएप <strong>9841212620</strong> मा सन्देश पठाउनुहोस्।",
+    guide_col_dia: "व्यास (mm)",
+    guide_col_circ: "परिधि",
+    guide_col_us: "US साइज",
+    guide_col_note: "फिट नोट",
+    guide_fit_1: "पातलो औँला / कान्छी",
+    guide_fit_2: "क्लासिक स्ट्यान्डर्ड",
+    guide_fit_3: "दैनिक प्रयोगको लागि उपयुक्त",
+    guide_fit_4: "आरामदायी / चोर औँला",
+    guide_fit_5: "खुला स्टेटमेन्ट फिट",
+    guide_cta: "व्हाट्सएपमा साइज सल्लाह माग्नुहोस्",
+    bag_title_1: "सोधपुछ",
+    bag_title_2: "झोला",
+    wish_title_1: "मन परेका",
+    wish_title_2: "गहनाहरू",
+    breadcrumb_collections: "सङ्ग्रह",
+    size_label: "साइज",
+    size_option_label: "साइज / विकल्प",
+    whats_my_size: "मेरो साइज कसरी थाहा पाउने?",
+    add_to_bag: "झोलामा थप्नुहोस्",
+    add_bag_short: "+ झोला",
+    enquire_short: "सोधपुछ",
+    wa_enquiry_btn: "व्हाट्सएप सोधपुछ",
+    wa_enquire_full: "व्हाट्सएपमा सोधपुछ गर्नुहोस्",
+    send_bag_wa: "व्हाट्सएपमा झोला सोधपुछ पठाउनुहोस्",
+    copy_bag_msg: "स्वचालित सोधपुछ टेक्स्ट कपी गर्नुहोस्",
+    estimated_total: "अनुमानित जम्मा",
+    remove_btn: "हटाउनुहोस्",
+    empty_title: "कुनै मिल्दो गहना भेटिएन",
+    empty_desc: "अर्को शब्द खोज्नुहोस् वा सबै गहना हेर्न फिल्टर हटाउनुहोस्।",
+    show_all_btn: "सबै गहना देखाउनुहोस्",
+    bag_empty_html:
+      "तपाईंको सोधपुछ झोला खाली छ।<br/>धेरै गहना छानेर एकै पटक व्हाट्सएप सोधपुछ पठाउन <strong>+ झोला</strong> मा थिच्नुहोस्।",
+    wish_empty_html:
+      "अहिलेसम्म कुनै गहना सेभ गरिएको छैन।<br/>मन परेको गहना यहाँ राख्न मुटुको आइकनमा थिच्नुहोस्।",
+    toast_copied_phone: "9841212620 कपी भयो",
+    toast_copied_enq: "स्वचालित सोधपुछ सन्देश कपी भयो!",
+    toast_copied_bag: "संयुक्त झोला सोधपुछ कपी भयो!",
+    toast_opening_wa: "व्हाट्सएप सोधपुछ खुल्दैछ...",
+    toast_lang_switched: "नेपाली भाषामा परिवर्तन भयो"
+  }
+};
+
+const CATEGORY_LABELS_NE = {
+  rings: "औँठी",
+  earrings: "कानको टप / झुम्का",
+  necklaces: "हार / पेन्डेन्ट",
+  bracelets: "बाला / कफ"
+};
+
+const COLLECTION_LABELS_NE = {
+  "Fluidity Collection": "फ्लुइडिटी कलेक्सन",
+  "Sculptural Series": "स्कल्प्चरल सिरिज",
+  "Modern Baroque": "आधुनिक बारोक"
+};
+
+const HERO_SLIDES_NE = {
+  "modern-baroque": {
+    title: "आधुनिक बारोक",
+    description:
+      "प्राकृतिक सौन्दर्यको सम्मान। चम्किला बारोक मोती र कलात्मक चाँदीको मिलनबाट हातैले तयार पारिएका आकर्षक गहनाहरू।",
+    ctaLabel: "कलेक्सन हेर्नुहोस्"
+  },
+  "fluid-silver": {
+    title: "तरल चाँदी",
+    description:
+      "ऐनाजस्तै चम्किला र हल्का चाँदीका डिजाइनहरू, जुन दैनिक पहिरन र साँझको कार्यक्रम दुवैमा उस्तै शोभा दिन्छन्।",
+    ctaLabel: "विशेष अफर हेर्नुहोस्"
+  }
+};
+
+const PRODUCTS_NE = {
+  "fluidity-pendant": {
+    name: "फ्लुइडिटी पेन्डेन्ट",
+    badge: "लोकप्रिय",
+    shortDesc: "मसिनो चाँदीको सिक्रीमा झुन्डिएको हल्का र कलात्मक ड्रप पेन्डेन्ट।",
+    description:
+      "नाजुक बक्स-लिंक चेनमा सन्तुलित रूपमा राखिएको खाली कलात्मक ड्रप पेन्डेन्ट। मोतीका गहनासँग लेयर गर्न वा एक्लै लगाउन दुवैको लागि उत्कृष्ट।",
+    specs: {
+      धातु: "925 स्टर्लिङ चाँदी",
+      फिनिस: "हाई-ग्लस मिरर पोलिस",
+      प्लेटिङ: "रोडियम (कालो नपर्ने)",
+      "सिक्रीको शैली": "एडजस्टेबल बक्स चेन",
+      "पेन्डेन्ट साइज": "26 mm ड्रप",
+      शैली: "दैनिक मिनिमलिस्ट"
+    }
+  },
+  "molten-cuff": {
+    name: "मोल्टेन कफ",
+    badge: "विशेष अफर",
+    shortDesc: "पग्लिएको चाँदीको लहरजस्तै प्रेरित कलात्मक खुला कफ बाला।",
+    description:
+      "हातैले तयार पारिएको सुमधुर घुमाउरो कफ डिजाइन। एक्लै लगाउँदा पनि आकर्षक देखिने र घडीसँग जोडेर लगाउँदा पनि सुहाउने।",
+    specs: {
+      धातु: "925 स्टर्लिङ चाँदी",
+      फिनिस: "मिरर लिक्विड पोलिस",
+      प्लेटिङ: "रोडियम (कालो नपर्ने)",
+      डिजाइन: "खुला कलात्मक कफ",
+      तौल: "24.5 ग्राम",
+      शैली: "आधुनिक स्टेटमेन्ट"
+    }
+  },
+  "liquid-duo-set": {
+    name: "लिक्विड डुओ सेट",
+    badge: "अफर • २ को सेट",
+    shortDesc: "दुई फरक कलात्मक औँठी: एउटा बोल्ड ब्यान्ड र एउटा नाजुक घुमाउरो औँठी।",
+    description:
+      "यो विशेष सेटमा दुई अलग डिजाइनका चाँदीका औँठीहरू छन्: एउटा बोल्ड स्कल्प्चरल ब्यान्ड र अर्को पातलो घुमाउरो औँठी। सँगै स्ट्याक गरेर वा दुई हातमा लगाएर स्टाइल गर्न सकिन्छ।",
+    specs: {
+      धातु: "925 स्टर्लिङ चाँदी",
+      फिनिस: "हाई-ग्लस पोलिस",
+      प्लेटिङ: "रोडियम (कालो नपर्ने)",
+      आकार: "अर्गानिक तथा कलात्मक",
+      "सेटमा समावेश": "१ सोलिड ब्यान्ड, १ वाइन्डिङ औँठी",
+      शैली: "आधुनिक मिनिमलिस्ट"
+    }
+  },
+  "baroque-pearl-studs": {
+    name: "बारोक पर्ल स्टड",
+    badge: "सिग्नेचर",
+    shortDesc: "तरल चाँदीको फ्रेमभित्र सजिएको चम्किलो प्राकृतिक बारोक मोती।",
+    description:
+      "हरेक प्राकृतिक बारोक मोती अद्वितीय हुन्छ र उच्च चमकदार चाँदीको आधारमा आकर्षक रूपमा जडान गरिएको छ।",
+    specs: {
+      सामग्री: "प्राकृतिक मोती र 925 चाँदी",
+      फिनिस: "प्राकृतिक मोती चमक",
+      प्लेटिङ: "रोडियम (कालो नपर्ने)",
+      क्लोजर: "कम्फर्ट डिस्क पोस्ट",
+      तौल: "प्रति कान 5.2 ग्राम",
+      शैली: "आधुनिक हेरलुम"
+    }
+  },
+  "infinity-knot-ring": {
+    name: "इन्फिनिटी नट औँठी",
+    badge: "लोकप्रिय",
+    shortDesc: "अटुट सम्बन्धको प्रतीकजस्तै गाँसिएको चम्किलो चाँदीको औँठी।",
+    description:
+      "हातैले पोलिस गरिएको दोहोरो चाँदीको ट्युबलाई कलात्मक गाँठोको आकार दिइएको छ, जसले हरेक चालमा न्यानो चमक दिन्छ।",
+    specs: {
+      धातु: "925 स्टर्लिङ चाँदी",
+      फिनिस: "लिक्विड मिरर पोलिस",
+      प्लेटिङ: "रोडियम सुरक्षा",
+      आकार: "दोहोरो गाँठो डिजाइन",
+      तौल: "6.8 ग्राम",
+      शैली: "रोमान्टिक कलात्मक"
+    }
+  },
+  "liquid-void-ring": {
+    name: "लिक्विड भ्वाइड औँठी",
+    badge: "नयाँ",
+    shortDesc: "हाम्रो क्याम्पेनमा देखाइएको आधुनिक ओपनवर्क रिबन औँठी।",
+    description:
+      "औँलामा हल्का तर आकर्षक उपस्थिति दिने आधुनिक ओपनवर्क वेभ औँठी — दैनिक तथा विशेष अवसर दुवैका लागि।",
+    specs: {
+      धातु: "925 स्टर्लिङ चाँदी",
+      फिनिस: "हाई-ग्लस पोलिस",
+      प्लेटिङ: "रोडियम (कालो नपर्ने)",
+      आकार: "ओपनवर्क रिबन वेभ",
+      तौल: "7.4 ग्राम",
+      शैली: "एडिटोरियल आधुनिक"
+    }
+  },
+  "the-morph-ring": {
+    name: "द मर्फ औँठी",
+    badge: "सीमित",
+    shortDesc: "औँलाको दुवै सतहमा आकर्षक देखिने चम्किलो लिक्विड सिल्भर औँठी।",
+    description:
+      "हाई-ग्लस फिनिस र चिकना भित्री किनारासहितको कलात्मक औँठी, जुन दिनभरि आरामदायी रूपमा लगाउन सकिन्छ।",
+    specs: {
+      धातु: "925 स्टर्लिङ चाँदी",
+      फिनिस: "लिक्विड स्याटिन-ग्लस",
+      प्लेटिङ: "रोडियम (कालो नपर्ने)",
+      आकार: "ट्विन अर्गानिक क्रेस्ट",
+      तौल: "8.2 ग्राम",
+      शैली: "बोल्ड स्टेटमेन्ट"
+    }
+  },
+  "wave-stacking-trio": {
+    name: "वेभ स्ट्याकिङ ट्रायो",
+    badge: "अफर • ३ को सेट",
+    shortDesc: "एकैसाथ वा फरक-फरक औँलामा लगाउन मिल्ने तीन लहरदार चाँदीका औँठी।",
+    description:
+      "सजिलै मिलाएर लगाउन सकिने तीन लहरदार चाँदीका औँठीको सेट, जसले सादा पोशाकलाई पनि विशेष बनाउँछ।",
+    specs: {
+      धातु: "925 स्टर्लिङ चाँदी",
+      फिनिस: "हाई-ग्लस पोलिस",
+      प्लेटिङ: "रोडियम (कालो नपर्ने)",
+      "सेटमा समावेश": "३ वेभ औँठीहरू",
+      तौल: "जम्मा 9.6 ग्राम",
+      शैली: "आधुनिक लेयरिङ"
+    }
+  },
+  "contour-dome-bands": {
+    name: "कन्टुर डोम ब्यान्ड",
+    badge: "विशेष अफर",
+    shortDesc: "नरम गोलाकार किनारा भएको आरामदायी दैनिक चाँदीको औँठी।",
+    description:
+      "सफा र कालातीत आकारको औँठी, जुन एन्गेजमेन्ट रिङसँग जोड्न वा दैनिक पहिरनका लागि उत्तम छ।",
+    specs: {
+      धातु: "925 स्टर्लिङ चाँदी",
+      फिनिस: "मिरर पोलिस",
+      प्लेटिङ: "रोडियम सुरक्षा",
+      चौडाइ: "4.2 mm सफ्ट डोम",
+      तौल: "3.8 ग्राम",
+      शैली: "दैनिक अनिवार्य"
+    }
+  },
+  "solstice-drop-charm": {
+    name: "सोल्स्टिस ड्रप चार्म",
+    badge: "नयाँ",
+    shortDesc: "मसिनो चेनमा लगाउन मिल्ने सानो र चम्किलो अर्गानिक ड्रप चार्म।",
+    description:
+      "हातैले फिनिस गरिएको आकर्षक चार्म — चोकर चेनमा एक्लै लगाउनुहोस् वा उपहारको लागि छान्नुहोस्।",
+    specs: {
+      धातु: "925 स्टर्लिङ चाँदी",
+      फिनिस: "हाई-ग्लस लिक्विड पोलिस",
+      प्लेटिङ: "रोडियम (कालो नपर्ने)",
+      "चेन फिट": "3 mm सम्मको चेनमा मिल्ने",
+      तौल: "4.1 ग्राम",
+      शैली: "नाजुक कलात्मक"
+    }
+  },
+  "aura-campaign-earring": {
+    name: "अरा बारोक सेट",
+    badge: "अफर • सीमित",
+    shortDesc: "उपहार बक्समा बारोक पर्ल स्टड र द मर्फ औँठीको आकर्षक जोडी।",
+    description:
+      "हाम्रो सिग्नेचर मखमली उपहार बक्समा प्रस्तुत गरिएको यो सेटमा चम्किलो बारोक मोती र कलात्मक चाँदीको औँठी समावेश छ।",
+    specs: {
+      सामग्री: "प्राकृतिक मोती र 925 चाँदी",
+      "सेटमा समावेश": "बारोक स्टड + मर्फ औँठी",
+      फिनिस: "हाई-ग्लस र प्राकृतिक मोती चमक",
+      प्याकेजिङ: "सिग्नेचर मखमली उपहार बक्स",
+      हेरचाह: "पोलिसिङ कपडा सहित",
+      शैली: "ब्राइडल र विशेष उपहार"
+    }
+  }
+};

@@ -11,16 +11,16 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- Subtle Top Announcement Strip -->
   <div class="announcement-bar">
-    <span>Complimentary gift packaging &amp; insured delivery</span>
+    <span data-i18n="announce_text">Complimentary gift packaging &amp; insured delivery</span>
     <span class="announcement-dot" aria-hidden="true">•</span>
     <a id="topWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="announcement-link">
-      Official WhatsApp Enquiry: <strong>9841212620</strong>
+      <span data-i18n="announce_wa_label">Official WhatsApp Enquiry:</span> <strong>9841212620</strong>
     </a>
   </div>
 
@@ -40,23 +40,27 @@
         </button>
 
         <nav class="nav-group nav-left" aria-label="Primary">
-          <a href="#catalog" data-filter-link="all">Catalog</a>
-          <a href="#catalog" data-filter-link="offers">Special Offers</a>
-          <a href="#catalog" data-filter-link="bestseller">Bestsellers</a>
-          <a href="#spotlight">Collections</a>
+          <a href="#catalog" data-filter-link="all" data-i18n="nav_catalog">Catalog</a>
+          <a href="#catalog" data-filter-link="offers" data-i18n="nav_offers">Special Offers</a>
+          <a href="#catalog" data-filter-link="bestseller" data-i18n="nav_bestsellers">Bestsellers</a>
+          <a href="#spotlight" data-i18n="nav_collections">Collections</a>
         </nav>
 
-        <a href="#top" class="brand-logo" aria-label="Melody Jewellers Home">
+        <a href="#top" class="brand-logo" aria-label="Melody Jewellers Home" data-i18n="brand_name">
           Melody Jewellers
         </a>
 
         <nav class="nav-group nav-right" aria-label="Secondary">
-          <a href="#stores">Stores</a>
-          <a href="#delivery">Delivery</a>
-          <a href="#contacts">Contacts</a>
+          <a href="#stores" data-i18n="nav_stores">Stores</a>
+          <a href="#delivery" data-i18n="nav_delivery">Delivery</a>
+          <a href="#contacts" data-i18n="nav_contacts">Contacts</a>
         </nav>
 
         <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language switch">
+            <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">ENG</button>
+            <button type="button" class="lang-btn" data-lang-btn="ne" aria-pressed="false">ने</button>
+          </div>
           <button class="icon-btn" id="searchOpenBtn" aria-label="Search jewellery" title="Search">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="7"></circle>
@@ -117,16 +121,16 @@
       <div class="campaign-content">
         <div class="campaign-heading-block">
           <h1 class="campaign-title">
-            <span class="serif-italic">Sculptural</span>
-            <span class="sans-light">elegance</span>
+            <span class="serif-italic" data-i18n="campaign_title_1">Sculptural</span>
+            <span class="sans-light" data-i18n="campaign_title_2">elegance</span>
           </h1>
         </div>
         <div class="campaign-cta-block">
-          <p class="campaign-copy">
+          <p class="campaign-copy" data-i18n="campaign_copy">
             Explore statement pieces where avant-garde design meets flawless craftsmanship. Order or enquire directly on WhatsApp.
           </p>
           <div class="campaign-btn-row">
-            <a href="#catalog" class="btn-pill btn-ivory">Discover More</a>
+            <a href="#catalog" class="btn-pill btn-ivory" data-i18n="campaign_cta">Discover More</a>
           </div>
         </div>
       </div>
@@ -164,10 +168,10 @@
     <section class="editorial-panel catalog-panel" id="catalog">
       <div class="section-header">
         <div>
-          <span class="eyebrow">Curated Display</span>
-          <h2 class="section-title"><span class="serif-italic">Signature</span> Collection</h2>
+          <span class="eyebrow" data-i18n="catalog_eyebrow">Curated Display</span>
+          <h2 class="section-title"><span class="serif-italic" data-i18n="catalog_title_1">Signature</span> <span data-i18n="catalog_title_2">Collection</span></h2>
         </div>
-        <p class="section-subtitle">
+        <p class="section-subtitle" data-i18n-html="catalog_subtitle">
           Select any piece to inspect dimensions, choose your size, or tap WhatsApp to send an instant pre-filled enquiry to <strong>9841212620</strong>.
         </p>
       </div>
@@ -175,13 +179,13 @@
       <!-- Filter + Sort Toolbar -->
       <div class="catalog-toolbar">
         <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter jewellery by category">
-          <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Pieces</button>
-          <button class="filter-pill" data-filter="rings" role="tab" aria-selected="false">Rings</button>
-          <button class="filter-pill" data-filter="earrings" role="tab" aria-selected="false">Earrings</button>
-          <button class="filter-pill" data-filter="necklaces" role="tab" aria-selected="false">Necklaces</button>
-          <button class="filter-pill" data-filter="bracelets" role="tab" aria-selected="false">Bracelets</button>
-          <button class="filter-pill" data-filter="bestseller" role="tab" aria-selected="false">Bestsellers</button>
-          <button class="filter-pill" data-filter="offers" role="tab" aria-selected="false">Special Offers</button>
+          <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true" data-i18n="filter_all">All Pieces</button>
+          <button class="filter-pill" data-filter="rings" role="tab" aria-selected="false" data-i18n="filter_rings">Rings</button>
+          <button class="filter-pill" data-filter="earrings" role="tab" aria-selected="false" data-i18n="filter_earrings">Earrings</button>
+          <button class="filter-pill" data-filter="necklaces" role="tab" aria-selected="false" data-i18n="filter_necklaces">Necklaces</button>
+          <button class="filter-pill" data-filter="bracelets" role="tab" aria-selected="false" data-i18n="filter_bracelets">Bracelets</button>
+          <button class="filter-pill" data-filter="bestseller" role="tab" aria-selected="false" data-i18n="filter_bestseller">Bestsellers</button>
+          <button class="filter-pill" data-filter="offers" role="tab" aria-selected="false" data-i18n="filter_offers">Special Offers</button>
         </div>
 
         <div class="toolbar-right">
@@ -190,13 +194,13 @@
               <circle cx="11" cy="11" r="7"></circle>
               <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
             </svg>
-            <input type="search" id="catalogSearch" placeholder="Search piece or SKU..." aria-label="Search catalog" />
+            <input type="search" id="catalogSearch" placeholder="Search piece or SKU..." data-i18n-placeholder="catalog_search_ph" aria-label="Search catalog" />
           </div>
           <select id="catalogSort" class="sort-select" aria-label="Sort products">
-            <option value="featured">Featured</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="name">Name: A–Z</option>
+            <option value="featured" data-i18n="sort_featured">Featured</option>
+            <option value="price-asc" data-i18n="sort_price_asc">Price: Low to High</option>
+            <option value="price-desc" data-i18n="sort_price_desc">Price: High to Low</option>
+            <option value="name" data-i18n="sort_name">Name: A–Z</option>
           </select>
         </div>
       </div>
@@ -211,29 +215,29 @@
     <section class="editorial-panel concierge-panel" id="contacts">
       <div class="concierge-grid">
         <div class="info-column" id="stores">
-          <span class="eyebrow">Boutique &amp; Service</span>
-          <h2 class="section-title"><span class="serif-italic">Visit or connect</span> with Melody Jewellers</h2>
-          <p class="section-subtitle">
+          <span class="eyebrow" data-i18n="concierge_eyebrow">Boutique &amp; Service</span>
+          <h2 class="section-title"><span class="serif-italic" data-i18n="concierge_title_1">Visit or connect</span> <span data-i18n="concierge_title_2">with Melody Jewellers</span></h2>
+          <p class="section-subtitle" data-i18n="concierge_subtitle">
             Personal styling, custom sizing, gift wrapping, and bridal consultations — available in-store and directly over WhatsApp.
           </p>
 
           <div class="service-cards">
             <article class="service-card">
-              <h3>Flagship Showroom</h3>
-              <p>Open Sunday – Friday, 10:30 AM – 7:00 PM. Private viewing available upon appointment.</p>
-              <span class="service-meta">Complimentary sizing &amp; polishing</span>
+              <h3 data-i18n="service_1_title">Flagship Showroom</h3>
+              <p data-i18n="service_1_desc">Open Sunday – Friday, 10:30 AM – 7:00 PM. Private viewing available upon appointment.</p>
+              <span class="service-meta" data-i18n="service_1_meta">Complimentary sizing &amp; polishing</span>
             </article>
             <article class="service-card" id="delivery">
-              <h3>Insured Delivery</h3>
-              <p>Sealed luxury presentation box with doorstep delivery across major cities and safe courier dispatch.</p>
-              <span class="service-meta">Free shipping above Rs. 20,000</span>
+              <h3 data-i18n="service_2_title">Insured Delivery</h3>
+              <p data-i18n="service_2_desc">Sealed luxury presentation box with doorstep delivery across major cities and safe courier dispatch.</p>
+              <span class="service-meta" data-i18n="service_2_meta">Free shipping above Rs. 20,000</span>
             </article>
             <article class="service-card highlight-card">
-              <h3>Official WhatsApp Desk</h3>
-              <p>Direct human assistance for stock checks, live videos, custom lengths, and fast order booking.</p>
+              <h3 data-i18n="service_3_title">Official WhatsApp Desk</h3>
+              <p data-i18n="service_3_desc">Direct human assistance for stock checks, live videos, custom lengths, and fast order booking.</p>
               <div class="contact-number-row">
                 <a id="contactWaLink" href="#" target="_blank" rel="noopener noreferrer" class="wa-number-link">+977 984-1212620</a>
-                <button type="button" class="copy-chip" id="copyPhoneBtn">Copy</button>
+                <button type="button" class="copy-chip" id="copyPhoneBtn" data-i18n="copy_btn">Copy</button>
               </div>
             </article>
           </div>
@@ -242,45 +246,45 @@
         <!-- Automated Short WhatsApp Enquiry Composer -->
         <div class="enquiry-composer">
           <div class="composer-header">
-            <span class="eyebrow">Instant Automated Message</span>
-            <h3 class="composer-title">Short <span class="serif-italic">WhatsApp Enquiry</span></h3>
-            <p class="composer-desc">Fill in a few quick details below — we automatically draft a concise enquiry ready to send to <strong>9841212620</strong>.</p>
+            <span class="eyebrow" data-i18n="composer_eyebrow">Instant Automated Message</span>
+            <h3 class="composer-title"><span data-i18n="composer_title_1">Short</span> <span class="serif-italic" data-i18n="composer_title_2">WhatsApp Enquiry</span></h3>
+            <p class="composer-desc" data-i18n-html="composer_desc">Fill in a few quick details below — we automatically draft a concise enquiry ready to send to <strong>9841212620</strong>.</p>
           </div>
 
           <form id="customEnquiryForm" class="composer-form">
             <div class="form-row">
               <div class="field-group">
-                <label for="enqName">Your Name</label>
-                <input type="text" id="enqName" placeholder="e.g. Aarati Sharma" maxlength="60" />
+                <label for="enqName" data-i18n="enq_name_label">Your Name</label>
+                <input type="text" id="enqName" placeholder="e.g. Aarati Sharma" data-i18n-placeholder="enq_name_ph" maxlength="60" />
               </div>
               <div class="field-group">
-                <label for="enqTopic">Enquiry Type</label>
+                <label for="enqTopic" data-i18n="enq_topic_label">Enquiry Type</label>
                 <select id="enqTopic">
-                  <option value="Availability & Price">Availability &amp; Price</option>
-                  <option value="Custom Size / Engraving">Custom Size / Engraving</option>
-                  <option value="Bridal / Gift Set">Bridal / Gift Set</option>
-                  <option value="Store Appointment">Store Appointment</option>
-                  <option value="Delivery Details">Delivery Details</option>
+                  <option value="Availability & Price" data-i18n="topic_avail">Availability &amp; Price</option>
+                  <option value="Custom Size / Engraving" data-i18n="topic_custom">Custom Size / Engraving</option>
+                  <option value="Bridal / Gift Set" data-i18n="topic_bridal">Bridal / Gift Set</option>
+                  <option value="Store Appointment" data-i18n="topic_store">Store Appointment</option>
+                  <option value="Delivery Details" data-i18n="topic_delivery">Delivery Details</option>
                 </select>
               </div>
             </div>
 
             <div class="field-group">
-              <label for="enqItem">Piece of Interest (Optional)</label>
+              <label for="enqItem" data-i18n="enq_item_label">Piece of Interest (Optional)</label>
               <select id="enqItem">
                 <option value="">General Enquiry</option>
               </select>
             </div>
 
             <div class="field-group">
-              <label for="enqNote">Short Note (Optional)</label>
-              <input type="text" id="enqNote" placeholder="e.g. Need size 16 mm by Friday for gifting" maxlength="120" />
+              <label for="enqNote" data-i18n="enq_note_label">Short Note (Optional)</label>
+              <input type="text" id="enqNote" placeholder="e.g. Need size 16 mm by Friday for gifting" data-i18n-placeholder="enq_note_ph" maxlength="120" />
             </div>
 
             <div class="message-preview-box">
               <div class="preview-label">
-                <span>Automated Message Preview</span>
-                <button type="button" class="text-link-btn" id="copyPreviewBtn">Copy Text</button>
+                <span data-i18n="preview_label">Automated Message Preview</span>
+                <button type="button" class="text-link-btn" id="copyPreviewBtn" data-i18n="copy_text_btn">Copy Text</button>
               </div>
               <pre id="enquiryPreviewText" class="preview-text"></pre>
             </div>
@@ -289,7 +293,7 @@
               <svg class="wa-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.31-1.95 1.39-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.25-4.8-4.18-4.95-4.38-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.41-.07.65.49.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.68.79 1.97.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
               </svg>
-              Send Automated Enquiry on WhatsApp
+              <span data-i18n="composer_submit">Send Automated Enquiry on WhatsApp</span>
             </button>
           </form>
         </div>
@@ -300,38 +304,38 @@
     <footer class="editorial-panel site-footer">
       <div class="footer-top">
         <div class="footer-brand">
-          <a href="#top" class="brand-logo footer-logo">Melody Jewellers</a>
-          <p>Contemporary sculptural jewellery crafted for luminous everyday elegance and unforgettable gifting.</p>
+          <a href="#top" class="brand-logo footer-logo" data-i18n="brand_name">Melody Jewellers</a>
+          <p data-i18n="footer_tagline">Contemporary sculptural jewellery crafted for luminous everyday elegance and unforgettable gifting.</p>
         </div>
 
         <div class="footer-links-col">
-          <h4>Shop</h4>
-          <a href="#catalog" data-filter-link="all">All Creations</a>
-          <a href="#catalog" data-filter-link="rings">Rings</a>
-          <a href="#catalog" data-filter-link="earrings">Earrings</a>
-          <a href="#catalog" data-filter-link="necklaces">Necklaces</a>
-          <a href="#catalog" data-filter-link="bracelets">Bracelets</a>
+          <h4 data-i18n="footer_shop">Shop</h4>
+          <a href="#catalog" data-filter-link="all" data-i18n="footer_all">All Creations</a>
+          <a href="#catalog" data-filter-link="rings" data-i18n="filter_rings">Rings</a>
+          <a href="#catalog" data-filter-link="earrings" data-i18n="filter_earrings">Earrings</a>
+          <a href="#catalog" data-filter-link="necklaces" data-i18n="filter_necklaces">Necklaces</a>
+          <a href="#catalog" data-filter-link="bracelets" data-i18n="filter_bracelets">Bracelets</a>
         </div>
 
         <div class="footer-links-col">
-          <h4>Care &amp; Guide</h4>
-          <a href="#spotlight">Featured Duo Set</a>
-          <button type="button" class="footer-btn-link" id="footerSizeGuideBtn">Ring Size Guide</button>
-          <a href="#delivery">Insured Delivery</a>
-          <a href="#catalog" data-filter-link="offers">Special Offers</a>
+          <h4 data-i18n="footer_care">Care &amp; Guide</h4>
+          <a href="#spotlight" data-i18n="footer_duo">Featured Duo Set</a>
+          <button type="button" class="footer-btn-link" id="footerSizeGuideBtn" data-i18n="footer_size_guide">Ring Size Guide</button>
+          <a href="#delivery" data-i18n="service_2_title">Insured Delivery</a>
+          <a href="#catalog" data-filter-link="offers" data-i18n="filter_offers">Special Offers</a>
         </div>
 
         <div class="footer-links-col">
-          <h4>Official Contact</h4>
-          <a id="footerWaLink" href="#" target="_blank" rel="noopener noreferrer" class="footer-wa-link">WhatsApp: 9841212620</a>
-          <a href="tel:+9779841212620">Call: +977 984-1212620</a>
-          <span>Sun – Fri: 10:30 AM – 7:00 PM</span>
+          <h4 data-i18n="footer_contact">Official Contact</h4>
+          <a id="footerWaLink" href="#" target="_blank" rel="noopener noreferrer" class="footer-wa-link" data-i18n="footer_wa">WhatsApp: 9841212620</a>
+          <a href="tel:+9779841212620" data-i18n="footer_call">Call: +977 984-1212620</a>
+          <span data-i18n="footer_hours">Sun – Fri: 10:30 AM – 7:00 PM</span>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 Melody Jewellers. All rights reserved.</span>
-        <span>Handpicked designs • Instant WhatsApp enquiry</span>
+        <span data-i18n="footer_copy">&copy; 2026 Melody Jewellers. All rights reserved.</span>
+        <span data-i18n="footer_note">Handpicked designs • Instant WhatsApp enquiry</span>
       </div>
     </footer>
   </div>
@@ -341,27 +345,31 @@
     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.31-1.95 1.39-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.25-4.8-4.18-4.95-4.38-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.41-.07.65.49.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.68.79 1.97.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
     </svg>
-    <span class="floating-wa-label">WhatsApp • 9841212620</span>
+    <span class="floating-wa-label" data-i18n="floating_wa">WhatsApp • 9841212620</span>
   </a>
 
   <!-- MOBILE MENU DRAWER -->
   <div class="drawer-backdrop" id="mobileMenuBackdrop" hidden></div>
   <aside class="side-drawer side-drawer-left" id="mobileMenuDrawer" aria-label="Mobile navigation" hidden>
     <div class="drawer-head">
-      <span class="brand-logo drawer-brand">Melody Jewellers</span>
+      <span class="brand-logo drawer-brand" data-i18n="brand_name">Melody Jewellers</span>
       <button class="icon-btn" id="mobileMenuClose" aria-label="Close menu">&times;</button>
     </div>
     <nav class="mobile-nav-links">
-      <a href="#catalog" data-filter-link="all">Catalog</a>
-      <a href="#catalog" data-filter-link="offers">Special Offers</a>
-      <a href="#catalog" data-filter-link="bestseller">Bestsellers</a>
-      <a href="#spotlight">Collections</a>
-      <a href="#stores">Stores</a>
-      <a href="#delivery">Delivery</a>
-      <a href="#contacts">Contacts</a>
+      <a href="#catalog" data-filter-link="all" data-i18n="nav_catalog">Catalog</a>
+      <a href="#catalog" data-filter-link="offers" data-i18n="nav_offers">Special Offers</a>
+      <a href="#catalog" data-filter-link="bestseller" data-i18n="nav_bestsellers">Bestsellers</a>
+      <a href="#spotlight" data-i18n="nav_collections">Collections</a>
+      <a href="#stores" data-i18n="nav_stores">Stores</a>
+      <a href="#delivery" data-i18n="nav_delivery">Delivery</a>
+      <a href="#contacts" data-i18n="nav_contacts">Contacts</a>
     </nav>
     <div class="mobile-drawer-footer">
-      <a id="mobileWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill btn-whatsapp-solid btn-full">WhatsApp: 9841212620</a>
+      <div class="lang-toggle lang-toggle-drawer" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang-btn="ne" aria-pressed="false">नेपाली</button>
+      </div>
+      <a id="mobileWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill btn-whatsapp-solid btn-full" data-i18n="footer_wa">WhatsApp: 9841212620</a>
     </div>
   </aside>
 
@@ -373,7 +381,7 @@
           <circle cx="11" cy="11" r="7"></circle>
           <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
         </svg>
-        <input type="search" id="globalSearchInput" placeholder="Search rings, earrings, pearl, gold, SKU..." autocomplete="off" />
+        <input type="search" id="globalSearchInput" placeholder="Search rings, earrings, pearl, gold, SKU..." data-i18n-placeholder="global_search_ph" autocomplete="off" />
         <button class="icon-btn" id="searchCloseBtn" aria-label="Close search">&times;</button>
       </div>
       <div class="search-results" id="globalSearchResults"></div>
@@ -392,28 +400,28 @@
   <div class="modal-backdrop" id="sizeGuideModal" role="dialog" aria-modal="true" aria-label="Ring size guide" hidden>
     <div class="guide-modal-card">
       <button class="modal-close-btn" id="sizeGuideClose" aria-label="Close size guide">&times;</button>
-      <span class="eyebrow">Fit Assistance</span>
-      <h3 class="composer-title">Ring &amp; Piece <span class="serif-italic">Size Guide</span></h3>
-      <p class="composer-desc">Measure the inner diameter of a well-fitting ring in millimeters, or message us on WhatsApp <strong>9841212620</strong> for quick personal guidance.</p>
+      <span class="eyebrow" data-i18n="guide_eyebrow">Fit Assistance</span>
+      <h3 class="composer-title"><span data-i18n="guide_title_1">Ring &amp; Piece</span> <span class="serif-italic" data-i18n="guide_title_2">Size Guide</span></h3>
+      <p class="composer-desc" data-i18n-html="guide_desc">Measure the inner diameter of a well-fitting ring in millimeters, or message us on WhatsApp <strong>9841212620</strong> for quick personal guidance.</p>
       <table class="size-table">
         <thead>
           <tr>
-            <th>Diameter (mm)</th>
-            <th>Circumference</th>
-            <th>Standard US</th>
-            <th>Fit Note</th>
+            <th data-i18n="guide_col_dia">Diameter (mm)</th>
+            <th data-i18n="guide_col_circ">Circumference</th>
+            <th data-i18n="guide_col_us">Standard US</th>
+            <th data-i18n="guide_col_note">Fit Note</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>15.5 mm</td><td>48.7 mm</td><td>Size 5</td><td>Slender / Pinky–Ring</td></tr>
-          <tr><td>16.0 mm</td><td>50.3 mm</td><td>Size 5.5</td><td>Classic Standard</td></tr>
-          <tr><td>16.5 mm</td><td>51.8 mm</td><td>Size 6</td><td>Popular Everyday Fit</td></tr>
-          <tr><td>17.0 mm</td><td>53.4 mm</td><td>Size 6.5–7</td><td>Comfortable / Index</td></tr>
-          <tr><td>17.5 mm</td><td>55.0 mm</td><td>Size 7.5</td><td>Relaxed Statement Fit</td></tr>
+          <tr><td>15.5 mm</td><td>48.7 mm</td><td>Size 5</td><td data-i18n="guide_fit_1">Slender / Pinky–Ring</td></tr>
+          <tr><td>16.0 mm</td><td>50.3 mm</td><td>Size 5.5</td><td data-i18n="guide_fit_2">Classic Standard</td></tr>
+          <tr><td>16.5 mm</td><td>51.8 mm</td><td>Size 6</td><td data-i18n="guide_fit_3">Popular Everyday Fit</td></tr>
+          <tr><td>17.0 mm</td><td>53.4 mm</td><td>Size 6.5–7</td><td data-i18n="guide_fit_4">Comfortable / Index</td></tr>
+          <tr><td>17.5 mm</td><td>55.0 mm</td><td>Size 7.5</td><td data-i18n="guide_fit_5">Relaxed Statement Fit</td></tr>
         </tbody>
       </table>
       <div class="guide-footer">
-        <a id="sizeGuideWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill btn-dark">Ask Sizing Help on WhatsApp</a>
+        <a id="sizeGuideWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill btn-dark" data-i18n="guide_cta">Ask Sizing Help on WhatsApp</a>
       </div>
     </div>
   </div>
@@ -423,7 +431,7 @@
   <aside class="side-drawer side-drawer-right" id="bagDrawer" aria-label="Enquiry bag" hidden>
     <div class="drawer-head">
       <div>
-        <h3 class="drawer-title">Enquiry <span class="serif-italic">Bag</span></h3>
+        <h3 class="drawer-title"><span data-i18n="bag_title_1">Enquiry</span> <span class="serif-italic" data-i18n="bag_title_2">Bag</span></h3>
         <span class="drawer-sub" id="bagSubCount">0 pieces selected</span>
       </div>
       <button class="icon-btn" id="bagCloseBtn" aria-label="Close bag">&times;</button>
@@ -437,7 +445,7 @@
   <aside class="side-drawer side-drawer-right" id="wishlistDrawer" aria-label="Saved pieces" hidden>
     <div class="drawer-head">
       <div>
-        <h3 class="drawer-title">Saved <span class="serif-italic">Pieces</span></h3>
+        <h3 class="drawer-title"><span data-i18n="wish_title_1">Saved</span> <span class="serif-italic" data-i18n="wish_title_2">Pieces</span></h3>
         <span class="drawer-sub" id="wishlistSubCount">0 saved</span>
       </div>
       <button class="icon-btn" id="wishlistCloseBtn" aria-label="Close wishlist">&times;</button>
