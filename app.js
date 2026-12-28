@@ -481,7 +481,7 @@
       <div class="detail-sku-note">${escapeHtml(skuNote)}</div>
 
       <div class="detail-action-bar">
-        <div>
+        <div class="detail-price-wrap">
           <span class="detail-price">${formatPrice(p.price)}</span>
           ${p.originalPrice ? `<span class="price-old">${formatPrice(p.originalPrice)}</span>` : ""}
         </div>
@@ -583,7 +583,7 @@
             <span class="product-spec-chip">${escapeHtml(specChip)}</span>
 
             <div class="product-price-row">
-              <div>
+              <div class="card-price-group">
                 <span class="product-price">${formatPrice(p.price)}</span>
                 ${p.originalPrice ? `<span class="price-old">${formatPrice(p.originalPrice)}</span>` : ""}
               </div>
@@ -725,7 +725,7 @@
         <div class="detail-sku-note">${modalNote}</div>
 
         <div class="detail-action-bar">
-          <div>
+          <div class="detail-price-wrap">
             <span class="detail-price">${formatPrice(p.price)}</span>
             ${p.originalPrice ? `<span class="price-old">${formatPrice(p.originalPrice)}</span>` : ""}
           </div>
