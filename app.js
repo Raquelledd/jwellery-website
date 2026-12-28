@@ -1116,7 +1116,12 @@
     }
 
     function updatePreview() {
-      preview.textContent = buildCustomText();
+      const msg = buildCustomText();
+      preview.textContent = msg;
+      const sendLink = document.getElementById("sendCustomWaLink");
+      if (sendLink) {
+        sendLink.href = buildWhatsAppUrl(msg);
+      }
     }
 
     window._updateEnquiryPreview = updatePreview;
@@ -1128,7 +1133,11 @@
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      window.open(buildWhatsAppUrl(buildCustomText()), "_blank", "noopener,noreferrer");
+      const sendLink = document.getElementById("sendCustomWaLink");
+      if (sendLink) {
+        sendLink.href = buildWhatsAppUrl(buildCustomText());
+        sendLink.click();
+      }
       showToast(t("toast_opening_wa"));
     });
 
@@ -1218,6 +1227,11 @@
     document.getElementById("mobileMenuOpen")?.addEventListener("click", () => openDrawer("mobileMenuDrawer", "mobileMenuBackdrop"));
     document.getElementById("mobileMenuClose")?.addEventListener("click", () => closeDrawer("mobileMenuDrawer", "mobileMenuBackdrop"));
     document.getElementById("mobileMenuBackdrop")?.addEventListener("click", () => closeDrawer("mobileMenuDrawer", "mobileMenuBackdrop"));
+    document.querySelectorAll(".mobile-nav-links a").forEach((link) => {
+      link.addEventListener("click", () => {
+        closeDrawer("mobileMenuDrawer", "mobileMenuBackdrop");
+      });
+    });
 
     // Modals Close
     document.getElementById("productModalClose")?.addEventListener("click", closeProductModal);
