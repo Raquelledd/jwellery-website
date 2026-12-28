@@ -425,15 +425,15 @@
     </div>
   </div>
 
-  <!-- ENQUIRY BAG DRAWER -->
+  <!-- CART / ENQUIRY BAG DRAWER -->
   <div class="drawer-backdrop" id="bagBackdrop" hidden></div>
-  <aside class="side-drawer side-drawer-right" id="bagDrawer" aria-label="Enquiry bag" hidden>
+  <aside class="side-drawer side-drawer-right" id="bagDrawer" aria-label="Shopping cart" hidden>
     <div class="drawer-head">
       <div>
-        <h3 class="drawer-title"><span data-i18n="bag_title_1">Enquiry</span> <span class="serif-italic" data-i18n="bag_title_2">Bag</span></h3>
+        <h3 class="drawer-title"><span data-i18n="bag_title_1">Shopping</span> <span class="serif-italic" data-i18n="bag_title_2">Cart</span></h3>
         <span class="drawer-sub" id="bagSubCount">0 pieces selected</span>
       </div>
-      <button class="icon-btn" id="bagCloseBtn" aria-label="Close bag">&times;</button>
+      <button class="icon-btn" id="bagCloseBtn" aria-label="Close cart">&times;</button>
     </div>
     <div class="drawer-body" id="bagItems"></div>
     <div class="drawer-footer" id="bagFooter"></div>
@@ -441,15 +441,16 @@
 
   <!-- WISHLIST DRAWER -->
   <div class="drawer-backdrop" id="wishlistBackdrop" hidden></div>
-  <aside class="side-drawer side-drawer-right" id="wishlistDrawer" aria-label="Saved pieces" hidden>
+  <aside class="side-drawer side-drawer-right" id="wishlistDrawer" aria-label="Wishlist" hidden>
     <div class="drawer-head">
       <div>
-        <h3 class="drawer-title"><span data-i18n="wish_title_1">Saved</span> <span class="serif-italic" data-i18n="wish_title_2">Pieces</span></h3>
+        <h3 class="drawer-title"><span data-i18n="wish_title_1">My</span> <span class="serif-italic" data-i18n="wish_title_2">Wishlist</span></h3>
         <span class="drawer-sub" id="wishlistSubCount">0 saved</span>
       </div>
       <button class="icon-btn" id="wishlistCloseBtn" aria-label="Close wishlist">&times;</button>
     </div>
     <div class="drawer-body" id="wishlistItems"></div>
+    <div class="drawer-footer" id="wishlistFooter" hidden></div>
   </aside>
 
   <!-- TOAST NOTIFICATION -->

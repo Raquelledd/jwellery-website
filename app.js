@@ -8,6 +8,7 @@
   const STORAGE_KEYS = {
     bag: "melody_jewellers_bag_v1",
     wishlist: "melody_jewellers_wishlist_v1",
+    checkout: "melody_jewellers_checkout_v1",
     lang: "melody_jewellers_lang_v1"
   };
 
@@ -24,7 +25,8 @@
     modalImgIndex: 0,
     modalSize: "",
     bag: loadJSON(STORAGE_KEYS.bag, []),
-    wishlist: loadJSON(STORAGE_KEYS.wishlist, [])
+    wishlist: loadJSON(STORAGE_KEYS.wishlist, []),
+    checkout: loadJSON(STORAGE_KEYS.checkout, { name: "", phone: "", address: "" })
   };
 
   /* ---------------- Utilities & i18n ---------------- */
@@ -147,20 +149,36 @@
       })
       .filter(Boolean);
 
+    const deliveryNote = total >= 20000 ? t("delivery_free") : t("delivery_confirm");
+    const cName = (state.checkout.name || "").trim();
+    const cPhone = (state.checkout.phone || "").trim();
+    const cAddr = (state.checkout.address || "").trim();
+
     if (state.lang === "ne") {
-      return [
-        `नमस्ते ${t("brand_name")}! म यी गहनाहरूको बारेमा सोधपुछ गर्न चाहन्छु:`,
+      const msg = [
+        `नमस्ते ${t("brand_name")}! म यी गहनाहरू Order / किन्न चाहन्छु:`,
         ...lines,
-        `अनुमानित जम्मा: ${formatPrice(total)}`,
-        `कृपया उपलब्धता र Delivery जानकारी दिनुहोस्।`
-      ].join("\n");
+        `Delivery: ${deliveryNote}`,
+        `जम्मा: ${formatPrice(total)}`
+      ];
+      if (cName) msg.push(`नाम: ${cName}`);
+      if (cPhone) msg.push(`फोन: ${cPhone}`);
+      if (cAddr) msg.push(`ठेगाना: ${cAddr}`);
+      msg.push(`कृपया Order र Payment / Delivery विवरण Confirm गर्नुहोस्।`);
+      return msg.join("\n");
     }
-    return [
-      `Hello ${STORE_CONFIG.brandName}! I'd like to enquire about these pieces:`,
+
+    const msg = [
+      `Hello ${STORE_CONFIG.brandName}! I would like to buy / order:`,
       ...lines,
-      `Estimated Total: ${formatPrice(total)}`,
-      `Please confirm availability & delivery details.`
-    ].join("\n");
+      `Delivery: ${deliveryNote}`,
+      `Total: ${formatPrice(total)}`
+    ];
+    if (cName) msg.push(`Name: ${cName}`);
+    if (cPhone) msg.push(`Phone: ${cPhone}`);
+    if (cAddr) msg.push(`Address: ${cAddr}`);
+    msg.push(`Please confirm my order, payment & delivery details.`);
+    return msg.join("\n");
   }
 
   function getProduct(id) {
@@ -752,9 +770,47 @@
     renderBagDrawer();
     showToast(
       state.lang === "ne"
-        ? `${lp.locName} (${size}) झोलामा थपियो`
-        : `${p.name} (${size}) added to enquiry bag`
+        ? `${lp.locName} (${size}) Cart मा थपियो`
+        : `${p.name} (${size}) added to Cart`
     );
+  }
+
+  function moveAllWishlistToCart() {
+    if (!state.wishlist.length) return;
+    let added = 0;
+    state.wishlist.forEach((id) => {
+      const p = getProduct(id);
+      if (!p) return;
+      const size = p.defaultSize || p.sizes[0] || "Standard";
+      const existing = state.bag.find((item) => item.id === id && item.size === size);
+      if (!existing) {
+        state.bag.push({ id, size, qty: 1 });
+        added += 1;
+      }
+    });
+    saveJSON(STORAGE_KEYS.bag, state.bag);
+    updateBadges();
+    renderBagDrawer();
+    closeDrawer("wishlistDrawer", "wishlistBackdrop");
+    openDrawer("bagDrawer", "bagBackdrop");
+    showToast(
+      state.lang === "ne"
+        ? added
+          ? `${added} गहना Wishlist बाट Cart मा थपियो`
+          : `Wishlist का सबै गहना पहिले नै Cart मा छन्`
+        : added
+          ? `${added} item(s) moved to Cart`
+          : `All wishlist items are already in your Cart`
+    );
+  }
+
+  function clearCart() {
+    if (!state.bag.length) return;
+    state.bag = [];
+    saveJSON(STORAGE_KEYS.bag, state.bag);
+    updateBadges();
+    renderBagDrawer();
+    showToast(state.lang === "ne" ? "Cart खाली गरियो" : "Cart cleared");
   }
 
   function toggleWishlist(id) {
@@ -765,12 +821,16 @@
       state.wishlist = state.wishlist.filter((x) => x !== id);
       showToast(
         state.lang === "ne"
-          ? `${lp.locName} मन परेको सूचीबाट हटाइयो`
-          : `Removed ${p.name} from saved pieces`
+          ? `${lp.locName} Wishlist बाट हटाइयो`
+          : `Removed ${p.name} from Wishlist`
       );
     } else {
       state.wishlist.push(id);
-      showToast(state.lang === "ne" ? `${lp.locName} Save गरियो` : `Saved ${p.name}`);
+      showToast(
+        state.lang === "ne"
+          ? `${lp.locName} Wishlist मा Save भयो`
+          : `Saved ${p.name} to Wishlist`
+      );
     }
     saveJSON(STORAGE_KEYS.wishlist, state.wishlist);
     updateBadges();
@@ -789,12 +849,13 @@
     const count = state.bag.reduce((sum, x) => sum + x.qty, 0);
     sub.textContent =
       state.lang === "ne"
-        ? `${count} गहना छानिएको`
-        : `${count} ${count === 1 ? "piece" : "pieces"} selected`;
+        ? `${count} गहना Cart मा`
+        : `${count} ${count === 1 ? "item" : "items"} in cart`;
 
     if (!state.bag.length) {
       body.innerHTML = `<div class="drawer-empty">${t("bag_empty_html")}</div>`;
       foot.innerHTML = "";
+      foot.hidden = true;
       return;
     }
 
@@ -824,21 +885,50 @@
       })
       .join("");
 
+    const isFreeShip = total >= 20000;
     const waUrl = buildWhatsAppUrl(bagEnquiryMessage());
+    foot.hidden = false;
     foot.innerHTML = `
+      <div class="checkout-fields">
+        <input type="text" id="checkoutName" placeholder="${escapeHtml(t("checkout_name_ph"))}" value="${escapeHtml(state.checkout.name || "")}" maxlength="60" />
+        <input type="tel" id="checkoutPhone" placeholder="${escapeHtml(t("checkout_phone_ph"))}" value="${escapeHtml(state.checkout.phone || "")}" maxlength="25" />
+        <input type="text" id="checkoutAddress" class="full-span" placeholder="${escapeHtml(t("checkout_address_ph"))}" value="${escapeHtml(state.checkout.address || "")}" maxlength="120" />
+      </div>
+      <div class="drawer-summary-line ${isFreeShip ? "free-ship" : ""}">
+        <span>${escapeHtml(t("delivery_label"))}</span>
+        <span>${escapeHtml(isFreeShip ? t("delivery_free") : t("delivery_confirm"))}</span>
+      </div>
       <div class="drawer-total-row">
         <span class="drawer-total-label">${escapeHtml(t("estimated_total"))}</span>
         <span class="drawer-total-value">${formatPrice(total)}</span>
       </div>
-      <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-whatsapp-solid btn-full" style="margin-bottom:8px;">
+      <a id="cartBuyWaLink" href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-whatsapp-solid btn-full" style="margin-bottom:8px;">
         ${waIconSvg(16)} ${escapeHtml(t("send_bag_wa"))}
       </a>
-      <button type="button" class="btn-pill btn-outline btn-full btn-sm" id="copyBagMessageBtn">${escapeHtml(t("copy_bag_msg"))}</button>
+      <div class="drawer-secondary-actions">
+        <button type="button" class="btn-pill btn-outline btn-sm" id="copyBagMessageBtn">${escapeHtml(t("copy_bag_msg"))}</button>
+        <button type="button" class="btn-danger-ghost" id="clearCartBtn">${escapeHtml(t("clear_cart_btn"))}</button>
+      </div>
     `;
+
+    // Live-sync checkout fields into localStorage and WhatsApp buy link
+    ["checkoutName", "checkoutPhone", "checkoutAddress"].forEach((fieldId) => {
+      document.getElementById(fieldId)?.addEventListener("input", () => {
+        state.checkout = {
+          name: document.getElementById("checkoutName")?.value || "",
+          phone: document.getElementById("checkoutPhone")?.value || "",
+          address: document.getElementById("checkoutAddress")?.value || ""
+        };
+        saveJSON(STORAGE_KEYS.checkout, state.checkout);
+        const link = document.getElementById("cartBuyWaLink");
+        if (link) link.href = buildWhatsAppUrl(bagEnquiryMessage());
+      });
+    });
   }
 
   function renderWishlistDrawer() {
     const body = document.getElementById("wishlistItems");
+    const foot = document.getElementById("wishlistFooter");
     const sub = document.getElementById("wishlistSubCount");
     if (!body || !sub) return;
 
@@ -849,6 +939,10 @@
 
     if (!state.wishlist.length) {
       body.innerHTML = `<div class="drawer-empty">${t("wish_empty_html")}</div>`;
+      if (foot) {
+        foot.innerHTML = "";
+        foot.hidden = true;
+      }
       return;
     }
 
@@ -865,16 +959,25 @@
             <div class="drawer-item-title">${escapeHtml(lp.locName)}</div>
             <div class="drawer-item-meta">${formatPrice(p.price)} • ${escapeHtml(p.sku)}</div>
             <div class="drawer-item-controls" style="flex-wrap:wrap;">
+              <button type="button" class="btn-pill btn-dark btn-sm" data-add-bag="${p.id}">${escapeHtml(t("add_bag_short"))}</button>
               <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-whatsapp-soft btn-sm">
                 ${waIconSvg(12)} ${escapeHtml(t("enquire_short"))}
               </a>
-              <button type="button" class="btn-pill btn-outline btn-sm" data-add-bag="${p.id}">${escapeHtml(t("add_bag_short"))}</button>
               <button type="button" class="text-link-btn" data-toggle-wishlist="${p.id}">${escapeHtml(t("remove_btn"))}</button>
             </div>
           </div>
         </div>`;
       })
       .join("");
+
+    if (foot) {
+      foot.hidden = false;
+      foot.innerHTML = `
+        <button type="button" class="btn-pill btn-dark btn-full" id="moveAllWishlistBtn">
+          ${escapeHtml(t("move_all_cart_btn"))}
+        </button>
+      `;
+    }
   }
 
   /* ---------------- Drawer Helpers ---------------- */
@@ -1247,6 +1350,16 @@
         return;
       }
 
+      if (e.target.id === "clearCartBtn") {
+        clearCart();
+        return;
+      }
+
+      if (e.target.id === "moveAllWishlistBtn") {
+        moveAllWishlistToCart();
+        return;
+      }
+
       if (e.target.id === "resetCatalogBtn") {
         state.searchQuery = "";
         const searchInput = document.getElementById("catalogSearch");
@@ -1284,6 +1397,23 @@
     initEnquiryComposer();
     bindEvents();
     startHeroAutoplay();
+
+    // Sync wishlist & cart automatically across open browser tabs
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEYS.wishlist) {
+        state.wishlist = loadJSON(STORAGE_KEYS.wishlist, []);
+        updateBadges();
+        renderCatalog();
+        renderSpotlight();
+        renderWishlistDrawer();
+        if (state.modalProductId) renderProductModal();
+      }
+      if (e.key === STORAGE_KEYS.bag) {
+        state.bag = loadJSON(STORAGE_KEYS.bag, []);
+        updateBadges();
+        renderBagDrawer();
+      }
+    });
   }
 
   if (document.readyState === "loading") {
