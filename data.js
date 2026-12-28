@@ -425,7 +425,7 @@ const UI_I18N = {
     catalog_title_1: "Signature",
     catalog_title_2: "Collection",
     catalog_subtitle:
-      "Select any piece to inspect dimensions, choose your size, or tap WhatsApp to send an instant pre-filled enquiry to <strong>9841212620</strong>.",
+      "Select any piece to inspect dimensions, choose your size, or tap WhatsApp to send an instant pre-filled enquiry.",
     filter_all: "All Pieces",
     filter_rings: "Rings",
     filter_earrings: "Earrings",
@@ -460,7 +460,7 @@ const UI_I18N = {
     composer_title_1: "Short",
     composer_title_2: "WhatsApp Enquiry",
     composer_desc:
-      "Fill in a few quick details below — we automatically draft a concise enquiry ready to send to <strong>9841212620</strong>.",
+      "Fill in a few quick details below — we automatically draft a concise enquiry ready to send on WhatsApp.",
     enq_name_label: "Your Name",
     enq_name_ph: "e.g. Aarati Sharma",
     enq_topic_label: "Enquiry Type",
@@ -494,7 +494,7 @@ const UI_I18N = {
     guide_title_1: "Ring & Piece",
     guide_title_2: "Size Guide",
     guide_desc:
-      "Measure the inner diameter of a well-fitting ring in millimeters, or message us on WhatsApp <strong>9841212620</strong> for quick personal guidance.",
+      "Measure the inner diameter of a well-fitting ring in millimeters, or message us on WhatsApp for quick personal guidance.",
     guide_col_dia: "Diameter (mm)",
     guide_col_circ: "Circumference",
     guide_col_us: "Standard US",
@@ -517,6 +517,7 @@ const UI_I18N = {
     add_bag_short: "+ Cart",
     enquire_short: "Enquire",
     wa_enquiry_btn: "WhatsApp Enquiry",
+    wa_chat_btn: "Chat on WhatsApp",
     wa_enquire_full: "Enquire on WhatsApp",
     send_bag_wa: "Buy Now on WhatsApp",
     copy_bag_msg: "Copy Order Text",
@@ -565,7 +566,7 @@ const UI_I18N = {
     catalog_title_1: "Signature",
     catalog_title_2: "Collection",
     catalog_subtitle:
-      "कुनै पनि गहनामा क्लिक गरी विवरण र Size हेर्नुहोस्, वा सीधै <strong>9841212620</strong> मा WhatsApp सोधपुछ पठाउनुहोस्।",
+      "कुनै पनि गहनामा क्लिक गरी विवरण र Size हेर्नुहोस्, वा सीधै WhatsApp बाट तत्काल सोधपुछ पठाउनुहोस्।",
     filter_all: "सबै गहना",
     filter_rings: "औँठी",
     filter_earrings: "झुम्का / Earrings",
@@ -600,7 +601,7 @@ const UI_I18N = {
     composer_title_1: "छोटो",
     composer_title_2: "WhatsApp सोधपुछ",
     composer_desc:
-      "तलको सामान्य विवरण भर्नुहोस् — <strong>9841212620</strong> मा पठाउन मिल्ने छोटो सोधपुछ सन्देश स्वतः तयार हुन्छ।",
+      "तलको सामान्य विवरण भर्नुहोस् — WhatsApp मा पठाउन मिल्ने छोटो सोधपुछ सन्देश स्वतः तयार हुन्छ।",
     enq_name_label: "तपाईंको नाम",
     enq_name_ph: "जस्तै: आरती शर्मा",
     enq_topic_label: "सोधपुछको प्रकार",
@@ -634,7 +635,7 @@ const UI_I18N = {
     guide_title_1: "औँठी तथा गहना",
     guide_title_2: "Size Guide",
     guide_desc:
-      "मिल्ने औँठीको भित्री व्यास मिलिमिटरमा नाप्नुहोस्, वा व्यक्तिगत सहयोगको लागि WhatsApp <strong>9841212620</strong> मा सन्देश पठाउनुहोस्।",
+      "मिल्ने औँठीको भित्री व्यास मिलिमिटरमा नाप्नुहोस्, वा व्यक्तिगत सहयोगको लागि WhatsApp मा सन्देश पठाउनुहोस्।",
     guide_col_dia: "व्यास (mm)",
     guide_col_circ: "परिधि",
     guide_col_us: "Standard US",
@@ -657,6 +658,7 @@ const UI_I18N = {
     add_bag_short: "+ Cart",
     enquire_short: "सोधपुछ",
     wa_enquiry_btn: "WhatsApp सोधपुछ",
+    wa_chat_btn: "WhatsApp मा कुरा गर्नुहोस्",
     wa_enquire_full: "WhatsApp मा सोधपुछ गर्नुहोस्",
     send_bag_wa: "WhatsApp बाट किन्नुहोस्",
     copy_bag_msg: "Order Copy गर्नुहोस्",

@@ -646,8 +646,8 @@
     const gallery = p.gallery && p.gallery.length ? p.gallery : [p.image];
     const modalNote =
       state.lang === "ne"
-        ? `आधिकारिक WhatsApp: <strong>${STORE_CONFIG.whatsappDisplay}</strong> • स्वचालित सन्देशमा गहना, SKU, Size र मूल्य स्वतः समावेश हुन्छ।`
-        : `Official WhatsApp: <strong>${STORE_CONFIG.whatsappDisplay}</strong> • Automated short enquiry includes item, SKU, size &amp; price.`;
+        ? `स्वचालित WhatsApp सन्देशमा गहना, SKU, Size र मूल्य स्वतः समावेश हुन्छ।`
+        : `Automated WhatsApp enquiry includes item, SKU, size &amp; price.`;
 
     container.innerHTML = `
       <div class="spotlight-gallery">
