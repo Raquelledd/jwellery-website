@@ -355,11 +355,15 @@
     pair.innerHTML = items
       .map((p) => {
         const lp = locProduct(p);
+        const saved = state.wishlist.includes(p.id);
         const waUrl = buildWhatsAppUrl(itemEnquiryMessage(p));
         return `
         <article class="featured-card" data-open-product="${p.id}">
           <div class="featured-card-media">
             <img src="${p.image}" alt="${escapeHtml(lp.locName)}" />
+            <button type="button" class="card-wishlist-btn ${saved ? "active" : ""}" data-toggle-wishlist="${p.id}" aria-label="${escapeHtml(lp.locName)}" aria-pressed="${saved}">
+              ${heartIconSvg(16)}
+            </button>
           </div>
           <div class="featured-card-body">
             <h3 class="featured-card-title">${escapeHtml(lp.locName)}</h3>
@@ -563,7 +567,7 @@
                 ? `<span class="card-badge ${p.isOffer ? "offer" : ""}">${escapeHtml(lp.locBadge)}</span>`
                 : ""
             }
-            <button type="button" class="card-wishlist-btn ${saved ? "active" : ""}" data-toggle-wishlist="${p.id}" data-stop-card="true" aria-label="${escapeHtml(lp.locName)}">
+            <button type="button" class="card-wishlist-btn ${saved ? "active" : ""}" data-toggle-wishlist="${p.id}" aria-label="${escapeHtml(lp.locName)}" aria-pressed="${saved}">
               ${heartIconSvg(16)}
             </button>
           </div>
@@ -743,6 +747,8 @@
 
     const bagBadge = document.getElementById("bagCount");
     const wishBadge = document.getElementById("wishlistCount");
+    const wishBtn = document.getElementById("wishlistOpenBtn");
+    const bagBtn = document.getElementById("bagOpenBtn");
 
     if (bagBadge) {
       bagBadge.textContent = bagCount;
@@ -751,6 +757,12 @@
     if (wishBadge) {
       wishBadge.textContent = wishCount;
       wishBadge.hidden = wishCount === 0;
+    }
+    if (wishBtn) {
+      wishBtn.classList.toggle("has-items", wishCount > 0);
+    }
+    if (bagBtn) {
+      bagBtn.classList.toggle("has-items", bagCount > 0);
     }
   }
 
@@ -834,6 +846,7 @@
     }
     saveJSON(STORAGE_KEYS.wishlist, state.wishlist);
     updateBadges();
+    renderHeroFeatured();
     renderCatalog();
     renderSpotlight();
     if (state.modalProductId) renderProductModal();
@@ -1245,6 +1258,22 @@
         return;
       }
 
+      const wishBtn = e.target.closest("[data-toggle-wishlist]");
+      if (wishBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleWishlist(wishBtn.dataset.toggleWishlist);
+        return;
+      }
+
+      const addBagBtn = e.target.closest("[data-add-bag]");
+      if (addBagBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        addToBag(addBagBtn.dataset.addBag, addBagBtn.dataset.bagSize);
+        return;
+      }
+
       // Allow direct WhatsApp links inside cards without opening quick view
       if (e.target.closest("[data-stop-card]")) {
         return;
@@ -1307,18 +1336,6 @@
       const openSizeGuide = e.target.closest("[data-open-size-guide]");
       if (openSizeGuide) {
         document.getElementById("sizeGuideModal").hidden = false;
-        return;
-      }
-
-      const wishBtn = e.target.closest("[data-toggle-wishlist]");
-      if (wishBtn) {
-        toggleWishlist(wishBtn.dataset.toggleWishlist);
-        return;
-      }
-
-      const addBagBtn = e.target.closest("[data-add-bag]");
-      if (addBagBtn) {
-        addToBag(addBagBtn.dataset.addBag, addBagBtn.dataset.bagSize);
         return;
       }
 
@@ -1403,6 +1420,7 @@
       if (e.key === STORAGE_KEYS.wishlist) {
         state.wishlist = loadJSON(STORAGE_KEYS.wishlist, []);
         updateBadges();
+        renderHeroFeatured();
         renderCatalog();
         renderSpotlight();
         renderWishlistDrawer();

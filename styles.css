@@ -331,6 +331,19 @@ html[lang="ne"] .detail-title {
   display: none;
 }
 
+.wishlist-badge {
+  background: var(--accent-heart);
+}
+
+#wishlistOpenBtn.has-items svg path {
+  fill: var(--accent-heart);
+  stroke: var(--accent-heart);
+}
+
+#wishlistOpenBtn.has-items {
+  animation: heartPop 0.28s ease;
+}
+
 .mobile-menu-btn {
   display: none;
 }
