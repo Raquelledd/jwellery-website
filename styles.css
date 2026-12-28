@@ -1724,13 +1724,96 @@ html[lang="ne"] .detail-title {
 
 .product-modal-card {
   position: relative;
-  width: min(1040px, 100%);
-  max-height: 92vh;
+  width: min(1020px, 100%);
+  max-height: 94vh;
   overflow-y: auto;
   background: var(--bg-surface);
-  border-radius: 24px;
-  padding: 32px;
+  border-radius: 22px;
+  padding: 22px 26px;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.3);
+}
+
+/* Optimized zero-scroll desktop layout inside Quick-View Modal */
+.modal-spotlight-grid {
+  gap: 30px;
+  align-items: center;
+}
+
+.modal-spotlight-grid .spotlight-main-frame {
+  aspect-ratio: auto;
+  height: clamp(250px, 48vh, 385px);
+  margin-bottom: 10px;
+  border-radius: 14px;
+}
+
+.modal-spotlight-grid .spotlight-thumbs {
+  gap: 10px;
+}
+
+.modal-spotlight-grid .thumb-btn {
+  aspect-ratio: auto;
+  height: clamp(58px, 11vh, 80px);
+}
+
+.modal-spotlight-grid .breadcrumbs {
+  margin-bottom: 8px;
+  font-size: 10.5px;
+}
+
+.modal-spotlight-grid .detail-header-row {
+  margin-bottom: 8px;
+  padding-right: 36px; /* clears absolute close button */
+}
+
+.modal-spotlight-grid .detail-title {
+  font-size: clamp(28px, 2.8vw, 36px);
+  line-height: 1.05;
+}
+
+.modal-spotlight-grid .detail-desc {
+  font-size: 12px;
+  line-height: 1.48;
+  margin-bottom: 13px;
+}
+
+.modal-spotlight-grid .size-section {
+  margin-bottom: 13px;
+}
+
+.modal-spotlight-grid .size-label-row {
+  margin-bottom: 6px;
+}
+
+.modal-spotlight-grid .size-pill {
+  padding: 5px 12px;
+  font-size: 11px;
+}
+
+.modal-spotlight-grid .spec-table {
+  margin-bottom: 12px;
+}
+
+.modal-spotlight-grid .spec-table th,
+.modal-spotlight-grid .spec-table td {
+  padding: 5.5px 0;
+  font-size: 11.5px;
+}
+
+.modal-spotlight-grid .detail-sku-note {
+  margin-bottom: 10px;
+  font-size: 10.5px;
+}
+
+.modal-spotlight-grid .detail-action-bar {
+  gap: 10px;
+}
+
+.modal-spotlight-grid .detail-price {
+  font-size: 20px;
+}
+
+.modal-spotlight-grid .detail-buttons .btn-pill {
+  padding: 10px 18px;
 }
 
 .guide-modal-card {
@@ -2114,6 +2197,20 @@ html[lang="ne"] .detail-title {
   .spotlight-grid {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+  .modal-spotlight-grid {
+    gap: 18px;
+    align-items: start;
+  }
+  .modal-spotlight-grid .spotlight-main-frame {
+    height: auto;
+    aspect-ratio: 1 / 0.85;
+  }
+  .modal-spotlight-grid .thumb-btn {
+    height: 64px;
+  }
+  .modal-spotlight-grid .detail-header-row {
+    padding-right: 0;
   }
   .showcase-four-grid {
     grid-template-columns: repeat(2, 1fr);
