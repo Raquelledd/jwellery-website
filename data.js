@@ -7,6 +7,8 @@ const STORE_CONFIG = {
   brandName: "Melody Jewellers",
   whatsappDisplay: "9841212620",
   whatsappIntl: "9779841212620", // Official Nepal +977 format for wa.me links
+  instagramUrl: "https://www.instagram.com/melodyjwellers/",
+  instagramHandle: "@melodyjwellers",
   currencySymbol: "Rs.",
   hours: "Sun – Fri: 10:30 AM – 7:00 PM"
 };
@@ -486,6 +488,8 @@ const UI_I18N = {
     footer_contact: "Official Contact",
     footer_wa: "WhatsApp: 9841212620",
     footer_call: "Call: +977 984-1212620",
+    footer_ig: "Instagram: @melodyjwellers",
+    ig_follow_btn: "Follow on Instagram",
     footer_hours: "Sun – Fri: 10:30 AM – 7:00 PM",
     footer_copy: "© 2026 Melody Jewellers. All rights reserved.",
     footer_note: "Handpicked designs • Instant WhatsApp enquiry",
@@ -627,6 +631,8 @@ const UI_I18N = {
     footer_contact: "आधिकारिक सम्पर्क",
     footer_wa: "WhatsApp: 9841212620",
     footer_call: "Call: +977 984-1212620",
+    footer_ig: "Instagram: @melodyjwellers",
+    ig_follow_btn: "Instagram मा Follow गर्नुहोस्",
     footer_hours: "आइतबार – शुक्रबार: 10:30 AM – 7:00 PM",
     footer_copy: "© 2026 Melody Jewellers। सर्वाधिकार सुरक्षित।",
     footer_note: "छानिएका Design • तत्काल WhatsApp सोधपुछ",

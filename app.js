@@ -295,6 +295,13 @@
       if (el) el.href = defaultWa;
     });
 
+    if (STORE_CONFIG.instagramUrl) {
+      ["contactIgLink", "footerIgLink", "mobileIgLink"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = STORE_CONFIG.instagramUrl;
+      });
+    }
+
     const sizeGuideWa = document.getElementById("sizeGuideWaLink");
     if (sizeGuideWa) {
       const msg =
