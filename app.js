@@ -9,8 +9,102 @@
     bag: "melody_jewellers_bag_v1",
     wishlist: "melody_jewellers_wishlist_v1",
     checkout: "melody_jewellers_checkout_v1",
-    lang: "melody_jewellers_lang_v1"
+    lang: "melody_jewellers_lang_v1",
+    adminContent: "melody_admin_content_v1"
   };
+
+  let freeDeliveryThreshold = 20000;
+  let adminTopics = null;
+
+  /* ---------------- Admin / Database Content Loader ---------------- */
+  // DB HOOK: Replace this localStorage read with an async fetch when connecting a database.
+  function applyAdminOverrides() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.adminContent);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+
+      if (Array.isArray(saved.heroSlides) && saved.heroSlides.length) {
+        HERO_SLIDES.length = 0;
+        saved.heroSlides.forEach((s) => HERO_SLIDES.push(s));
+      }
+      if (saved.heroSlidesNe && typeof saved.heroSlidesNe === "object") {
+        Object.keys(saved.heroSlidesNe).forEach((k) => {
+          HERO_SLIDES_NE[k] = saved.heroSlidesNe[k];
+        });
+      }
+      if (saved.campaignBanner) {
+        const cb = saved.campaignBanner;
+        const campImg = document.querySelector(".campaign-media img");
+        if (campImg && cb.image) campImg.src = cb.image;
+        if (cb.en) {
+          if (cb.en.title1) UI_I18N.en.campaign_title_1 = cb.en.title1;
+          if (cb.en.title2) UI_I18N.en.campaign_title_2 = cb.en.title2;
+          if (cb.en.copy) UI_I18N.en.campaign_copy = cb.en.copy;
+          if (cb.en.cta) UI_I18N.en.campaign_cta = cb.en.cta;
+        }
+        if (cb.ne) {
+          if (cb.ne.title1) UI_I18N.ne.campaign_title_1 = cb.ne.title1;
+          if (cb.ne.title2) UI_I18N.ne.campaign_title_2 = cb.ne.title2;
+          if (cb.ne.copy) UI_I18N.ne.campaign_copy = cb.ne.copy;
+          if (cb.ne.cta) UI_I18N.ne.campaign_cta = cb.ne.cta;
+        }
+      }
+      if (Array.isArray(saved.products) && saved.products.length) {
+        PRODUCTS.length = 0;
+        saved.products.forEach((p) => PRODUCTS.push(p));
+      }
+      if (saved.productsNe && typeof saved.productsNe === "object") {
+        Object.keys(PRODUCTS_NE).forEach((k) => delete PRODUCTS_NE[k]);
+        Object.keys(saved.productsNe).forEach((k) => {
+          PRODUCTS_NE[k] = saved.productsNe[k];
+        });
+      }
+      if (saved.boutique) {
+        const b = saved.boutique;
+        if (typeof b.freeDeliveryThreshold === "number") {
+          freeDeliveryThreshold = b.freeDeliveryThreshold;
+        }
+        if (b.en) {
+          const mapEn = {
+            concierge_eyebrow: b.en.eyebrow, concierge_title_1: b.en.title1, concierge_title_2: b.en.title2, concierge_subtitle: b.en.subtitle,
+            service_1_title: b.en.s1Title, service_1_desc: b.en.s1Desc, service_1_meta: b.en.s1Meta,
+            service_2_title: b.en.s2Title, service_2_desc: b.en.s2Desc, service_2_meta: b.en.s2Meta,
+            service_3_title: b.en.s3Title, service_3_desc: b.en.s3Desc
+          };
+          Object.entries(mapEn).forEach(([k, v]) => { if (v) UI_I18N.en[k] = v; });
+        }
+        if (b.ne) {
+          const mapNe = {
+            concierge_eyebrow: b.ne.eyebrow, concierge_title_1: b.ne.title1, concierge_title_2: b.ne.title2, concierge_subtitle: b.ne.subtitle,
+            service_1_title: b.ne.s1Title, service_1_desc: b.ne.s1Desc, service_1_meta: b.ne.s1Meta,
+            service_2_title: b.ne.s2Title, service_2_desc: b.ne.s2Desc, service_2_meta: b.ne.s2Meta,
+            service_3_title: b.ne.s3Title, service_3_desc: b.ne.s3Desc
+          };
+          Object.entries(mapNe).forEach(([k, v]) => { if (v) UI_I18N.ne[k] = v; });
+        }
+        if (Array.isArray(b.topics) && b.topics.length) {
+          adminTopics = b.topics;
+        }
+      }
+    } catch {
+      // Ignore malformed admin cache and keep built-in defaults
+    }
+  }
+
+  function refreshEnquiryTopics() {
+    if (!adminTopics) return;
+    const topicSelect = document.getElementById("enqTopic");
+    if (!topicSelect) return;
+    const prevIdx = topicSelect.selectedIndex;
+    topicSelect.innerHTML = adminTopics
+      .map((tp) => {
+        const label = state.lang === "ne" ? (tp.ne || tp.en) : tp.en;
+        return `<option value="${escapeHtml(tp.en)}">${escapeHtml(label)}</option>`;
+      })
+      .join("");
+    if (prevIdx >= 0 && prevIdx < adminTopics.length) topicSelect.selectedIndex = prevIdx;
+  }
 
   const state = {
     lang: loadLang(),
@@ -149,7 +243,7 @@
       })
       .filter(Boolean);
 
-    const deliveryNote = total >= 20000 ? t("delivery_free") : t("delivery_confirm");
+    const deliveryNote = total >= freeDeliveryThreshold ? t("delivery_free") : t("delivery_confirm");
     const cName = (state.checkout.name || "").trim();
     const cPhone = (state.checkout.phone || "").trim();
     const cAddr = (state.checkout.address || "").trim();
@@ -276,6 +370,7 @@
     renderCatalog();
     renderBagDrawer();
     renderWishlistDrawer();
+    refreshEnquiryTopics();
     refreshEnquiryItemOptions();
     if (window._updateEnquiryPreview) window._updateEnquiryPreview();
     if (state.modalProductId) renderProductModal();
@@ -905,7 +1000,7 @@
       })
       .join("");
 
-    const isFreeShip = total >= 20000;
+    const isFreeShip = total >= freeDeliveryThreshold;
     const waUrl = buildWhatsAppUrl(bagEnquiryMessage());
     foot.hidden = false;
     foot.innerHTML = `
@@ -1422,6 +1517,7 @@
 
   /* ---------------- Boot ---------------- */
   function init() {
+    applyAdminOverrides();
     applyStaticTranslations();
     initStaticLinks();
     renderHeroCarousel();
@@ -1432,12 +1528,17 @@
     renderBagDrawer();
     renderWishlistDrawer();
     updateBadges();
+    refreshEnquiryTopics();
     initEnquiryComposer();
     bindEvents();
     startHeroAutoplay();
 
-    // Sync wishlist & cart automatically across open browser tabs
+    // Sync wishlist, cart & admin content automatically across open browser tabs
     window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEYS.adminContent) {
+        location.reload();
+        return;
+      }
       if (e.key === STORAGE_KEYS.wishlist) {
         state.wishlist = loadJSON(STORAGE_KEYS.wishlist, []);
         updateBadges();

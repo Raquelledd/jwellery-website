@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Melody Jewellers — Admin Panel</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css?v=1" />
+</head>
+<body>
+  <!-- ================= LOGIN PORTAL ================= -->
+  <main class="login-screen" id="loginView">
+    <section class="login-card" aria-label="Admin Login">
+      <img src="assets/favicon-512x512.png" alt="Melody Jewellers" class="login-logo-seal" />
+      <h1 class="login-brand">Melody Jewellers</h1>
+      <p class="login-subtitle">Admin Content Portal</p>
+
+      <form id="loginForm" class="login-form" autocomplete="off">
+        <div class="field">
+          <label for="loginPassword">Admin Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" placeholder="Enter password" required autocomplete="current-password" />
+            <button type="button" class="pw-toggle" id="togglePwBtn" aria-label="Show password" title="Show/Hide password">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="login-error" id="loginError" role="alert" hidden>Incorrect password. Please try again.</p>
+
+        <button type="submit" class="btn btn-dark btn-full">Sign In to Admin</button>
+      </form>
+
+      <div class="login-foot">
+        <a href="index.html" class="back-link">← Back to Website</a>
+        <span class="security-note">Local preview auth — connect backend auth with your database for production.</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= ADMIN DASHBOARD ================= -->
+  <div class="admin-shell" id="dashboardView" hidden>
+    <!-- Top Header -->
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <a href="index.html" class="topbar-brand">Melody Jewellers</a>
+        <span class="admin-pill">Admin</span>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="save-status" id="saveStatus">Saved locally</span>
+        <button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn" title="Export JSON ready for database import">Export JSON</button>
+        <button type="button" class="btn btn-dark btn-sm" id="saveAllBtn">Save Changes</button>
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View Site ↗</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Log Out</button>
+      </div>
+    </header>
+
+    <!-- Main Layout: 3 Essential Tabs Only -->
+    <div class="admin-layout">
+      <nav class="admin-nav" aria-label="Admin sections">
+        <button type="button" class="nav-tab active" data-tab="hero">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><circle cx="8.5" cy="9.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+          Hero Sections
+        </button>
+        <button type="button" class="nav-tab" data-tab="products">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9l4-6z"></path><path d="M2 9h20"></path></svg>
+          Products
+          <span class="tab-count" id="productsTabCount">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="boutique">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5"></path><path d="M5 9v11h14V9"></path><path d="M9 20v-6h6v6"></path></svg>
+          Boutique &amp; Services
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <div class="db-ready-box">
+          <span class="db-dot"></span>
+          <div>
+            <strong>Database Ready</strong>
+            <p>Changes save to browser storage for now. Use <em>Export JSON</em> or wire Supabase/Firebase inside <code>admin.js</code>.</p>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-danger-outline btn-sm btn-full" id="resetDefaultsBtn">Reset to Defaults</button>
+      </nav>
+
+      <main class="admin-content">
+        <!-- TAB 1: HERO SECTIONS -->
+        <section class="tab-panel active" id="tab-hero">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Homepage Visuals</span>
+              <h2>Hero Sections</h2>
+              <p>Manage the oval hero carousel slides and the full-width campaign banner in both English and Nepali.</p>
+            </div>
+            <button type="button" class="btn btn-dark" id="addSlideBtn">+ Add Slide</button>
+          </div>
+
+          <div class="section-block">
+            <h3 class="block-title">Hero Carousel Slides</h3>
+            <div class="slides-list" id="slidesList"></div>
+          </div>
+
+          <div class="section-block">
+            <h3 class="block-title">Campaign Banner (Full-Width Section)</h3>
+            <div class="editor-card" id="campaignEditor">
+              <div class="media-row">
+                <div class="media-preview banner-preview">
+                  <img id="campImgPreview" src="assets/hero-editorial-banner.jpg" alt="Campaign preview" />
+                </div>
+                <div class="media-controls">
+                  <div class="field">
+                    <label for="campImage">Image Path or URL</label>
+                    <input type="text" id="campImage" placeholder="assets/hero-editorial-banner.jpg" />
+                  </div>
+                  <label class="btn btn-outline btn-sm upload-btn">
+                    Upload Image
+                    <input type="file" id="campImageFile" accept="image/*" hidden />
+                  </label>
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="lang-box">
+                  <span class="lang-tag">English</span>
+                  <div class="field"><label for="campTitle1En">Title Line 1 (Italic)</label><input type="text" id="campTitle1En" /></div>
+                  <div class="field"><label for="campTitle2En">Title Line 2</label><input type="text" id="campTitle2En" /></div>
+                  <div class="field"><label for="campCopyEn">Description</label><textarea id="campCopyEn" rows="2"></textarea></div>
+                  <div class="field"><label for="campCtaEn">Button Label</label><input type="text" id="campCtaEn" /></div>
+                </div>
+                <div class="lang-box">
+                  <span class="lang-tag">नेपाली (NE)</span>
+                  <div class="field"><label for="campTitle1Ne">शीर्षक लाइन १</label><input type="text" id="campTitle1Ne" /></div>
+                  <div class="field"><label for="campTitle2Ne">शीर्षक लाइन २</label><input type="text" id="campTitle2Ne" /></div>
+                  <div class="field"><label for="campCopyNe">विवरण</label><textarea id="campCopyNe" rows="2"></textarea></div>
+                  <div class="field"><label for="campCtaNe">Button Label</label><input type="text" id="campCtaNe" /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: PRODUCTS -->
+        <section class="tab-panel" id="tab-products">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Catalog Manager</span>
+              <h2>Products</h2>
+              <p>Add, edit, delete, and choose homepage placement (Hero Featured, 4-Column Lookbook, or Spotlight Set).</p>
+            </div>
+            <button type="button" class="btn btn-dark" id="addProductBtn">+ Add Product</button>
+          </div>
+
+          <div class="stats-row" id="productStats"></div>
+
+          <div class="toolbar">
+            <input type="search" id="adminProdSearch" class="search-input" placeholder="Search product name, SKU, or collection..." />
+            <select id="adminProdCategory" class="select-input">
+              <option value="all">All Categories</option>
+              <option value="rings">Rings</option>
+              <option value="earrings">Earrings</option>
+              <option value="necklaces">Necklaces</option>
+              <option value="bracelets">Bracelets</option>
+            </select>
+          </div>
+
+          <div class="admin-product-grid" id="adminProductGrid"></div>
+        </section>
+
+        <!-- TAB 3: BOUTIQUE & SERVICES -->
+        <section class="tab-panel" id="tab-boutique">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Store &amp; Support</span>
+              <h2>Boutique &amp; Services</h2>
+              <p>Edit showroom details, delivery policy, WhatsApp desk copy, and enquiry dropdown options.</p>
+            </div>
+            <button type="button" class="btn btn-dark" id="saveBoutiqueQuickBtn">Save Section</button>
+          </div>
+
+          <div class="section-block">
+            <h3 class="block-title">Section Heading</h3>
+            <div class="editor-card">
+              <div class="two-col">
+                <div class="lang-box">
+                  <span class="lang-tag">English</span>
+                  <div class="field"><label for="btEyebrowEn">Eyebrow Label</label><input type="text" id="btEyebrowEn" /></div>
+                  <div class="field"><label for="btTitle1En">Title Part 1 (Italic)</label><input type="text" id="btTitle1En" /></div>
+                  <div class="field"><label for="btTitle2En">Title Part 2</label><input type="text" id="btTitle2En" /></div>
+                  <div class="field"><label for="btSubtitleEn">Subtitle</label><textarea id="btSubtitleEn" rows="2"></textarea></div>
+                </div>
+                <div class="lang-box">
+                  <span class="lang-tag">नेपाली (NE)</span>
+                  <div class="field"><label for="btEyebrowNe">Eyebrow Label</label><input type="text" id="btEyebrowNe" /></div>
+                  <div class="field"><label for="btTitle1Ne">शीर्षक भाग १</label><input type="text" id="btTitle1Ne" /></div>
+                  <div class="field"><label for="btTitle2Ne">शीर्षक भाग २</label><input type="text" id="btTitle2Ne" /></div>
+                  <div class="field"><label for="btSubtitleNe">उपशीर्षक</label><textarea id="btSubtitleNe" rows="2"></textarea></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h3 class="block-title">Service Cards</h3>
+            <div class="editor-card service-editor">
+              <h4>1. Flagship Showroom</h4>
+              <div class="two-col">
+                <div class="lang-box">
+                  <span class="lang-tag">English</span>
+                  <div class="field"><label for="s1TitleEn">Title</label><input type="text" id="s1TitleEn" /></div>
+                  <div class="field"><label for="s1DescEn">Description</label><textarea id="s1DescEn" rows="2"></textarea></div>
+                  <div class="field"><label for="s1MetaEn">Highlight Note</label><input type="text" id="s1MetaEn" /></div>
+                </div>
+                <div class="lang-box">
+                  <span class="lang-tag">नेपाली (NE)</span>
+                  <div class="field"><label for="s1TitleNe">शीर्षक</label><input type="text" id="s1TitleNe" /></div>
+                  <div class="field"><label for="s1DescNe">विवरण</label><textarea id="s1DescNe" rows="2"></textarea></div>
+                  <div class="field"><label for="s1MetaNe">मुख्य नोट</label><input type="text" id="s1MetaNe" /></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="editor-card service-editor">
+              <div class="card-head-inline">
+                <h4>2. Insured Delivery</h4>
+                <div class="threshold-field">
+                  <label for="freeDeliveryThreshold">Free Delivery Above (Rs.)</label>
+                  <input type="number" id="freeDeliveryThreshold" min="0" step="500" />
+                </div>
+              </div>
+              <div class="two-col">
+                <div class="lang-box">
+                  <span class="lang-tag">English</span>
+                  <div class="field"><label for="s2TitleEn">Title</label><input type="text" id="s2TitleEn" /></div>
+                  <div class="field"><label for="s2DescEn">Description</label><textarea id="s2DescEn" rows="2"></textarea></div>
+                  <div class="field"><label for="s2MetaEn">Highlight Note</label><input type="text" id="s2MetaEn" /></div>
+                </div>
+                <div class="lang-box">
+                  <span class="lang-tag">नेपाली (NE)</span>
+                  <div class="field"><label for="s2TitleNe">शीर्षक</label><input type="text" id="s2TitleNe" /></div>
+                  <div class="field"><label for="s2DescNe">विवरण</label><textarea id="s2DescNe" rows="2"></textarea></div>
+                  <div class="field"><label for="s2MetaNe">मुख्य नोट</label><input type="text" id="s2MetaNe" /></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="editor-card service-editor">
+              <h4>3. Official WhatsApp Desk</h4>
+              <div class="two-col">
+                <div class="lang-box">
+                  <span class="lang-tag">English</span>
+                  <div class="field"><label for="s3TitleEn">Title</label><input type="text" id="s3TitleEn" /></div>
+                  <div class="field"><label for="s3DescEn">Description</label><textarea id="s3DescEn" rows="2"></textarea></div>
+                </div>
+                <div class="lang-box">
+                  <span class="lang-tag">नेपाली (NE)</span>
+                  <div class="field"><label for="s3TitleNe">शीर्षक</label><input type="text" id="s3TitleNe" /></div>
+                  <div class="field"><label for="s3DescNe">विवरण</label><textarea id="s3DescNe" rows="2"></textarea></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="card-head-inline" style="margin-bottom: 12px;">
+              <h3 class="block-title" style="margin:0;">WhatsApp Enquiry Dropdown Topics</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="addTopicBtn">+ Add Topic</button>
+            </div>
+            <div class="editor-card">
+              <div class="topics-list" id="topicsList"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= PRODUCT EDITOR MODAL ================= -->
+  <div class="modal-backdrop" id="productEditorModal" hidden>
+    <div class="editor-modal">
+      <div class="modal-head">
+        <h3 id="productModalTitle">Add Product</h3>
+        <button type="button" class="icon-close" id="closeProductEditorBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="productEditorForm" class="modal-body">
+        <div class="media-row">
+          <div class="media-preview square-preview">
+            <img id="peImgPreview" src="assets/prod-fluidity-pendant.jpg" alt="Product preview" />
+          </div>
+          <div class="media-controls">
+            <div class="field">
+              <label for="peImage">Main Image Path / URL *</label>
+              <input type="text" id="peImage" required placeholder="assets/prod-fluidity-pendant.jpg" />
+            </div>
+            <label class="btn btn-outline btn-sm upload-btn">
+              Upload Main Photo
+              <input type="file" id="peImageFile" accept="image/*" hidden />
+            </label>
+            <div class="field">
+              <label for="peGallery">Gallery Images (comma-separated paths)</label>
+              <input type="text" id="peGallery" placeholder="assets/img1.jpg, assets/img2.jpg" />
+            </div>
+          </div>
+        </div>
+
+        <div class="three-col">
+          <div class="field"><label for="peSku">SKU *</label><input type="text" id="peSku" required placeholder="MJ-RG-12" /></div>
+          <div class="field">
+            <label for="peCategory">Category *</label>
+            <select id="peCategory">
+              <option value="rings">Rings</option>
+              <option value="earrings">Earrings</option>
+              <option value="necklaces">Necklaces</option>
+              <option value="bracelets">Bracelets</option>
+            </select>
+          </div>
+          <div class="field"><label for="peCollection">Collection</label><input type="text" id="peCollection" placeholder="Fluidity Collection" /></div>
+        </div>
+
+        <div class="three-col">
+          <div class="field"><label for="pePrice">Price (Rs.) *</label><input type="number" id="pePrice" required min="0" /></div>
+          <div class="field"><label for="peOrigPrice">Original Price (Discount)</label><input type="number" id="peOrigPrice" min="0" placeholder="Optional" /></div>
+          <div class="field"><label for="peDefaultSize">Default Size</label><input type="text" id="peDefaultSize" placeholder="16 mm" /></div>
+        </div>
+
+        <div class="field">
+          <label for="peSizes">Sizes / Options (comma-separated)</label>
+          <input type="text" id="peSizes" placeholder="15.5 mm, 16 mm, 16.5 mm, 17 mm" />
+        </div>
+
+        <div class="flags-row">
+          <label class="check-chip"><input type="checkbox" id="peBestseller" /> Bestseller</label>
+          <label class="check-chip"><input type="checkbox" id="peOffer" /> Special Offer</label>
+          <label class="check-chip"><input type="checkbox" id="peHero" /> Hero Featured (2 slots)</label>
+          <label class="check-chip"><input type="checkbox" id="peLookbook" /> 4-Col Lookbook</label>
+          <label class="check-chip"><input type="checkbox" id="peSpotlight" /> Spotlight Set</label>
+        </div>
+
+        <div class="two-col">
+          <div class="lang-box">
+            <span class="lang-tag">English</span>
+            <div class="field"><label for="peNameEn">Product Name *</label><input type="text" id="peNameEn" required /></div>
+            <div class="field"><label for="peBadgeEn">Badge (Optional)</label><input type="text" id="peBadgeEn" placeholder="New / Offer / Bestseller" /></div>
+            <div class="field"><label for="peShortEn">Short Description *</label><textarea id="peShortEn" rows="2" required></textarea></div>
+            <div class="field"><label for="peDescEn">Full Description</label><textarea id="peDescEn" rows="3"></textarea></div>
+          </div>
+          <div class="lang-box">
+            <span class="lang-tag">नेपाली (NE)</span>
+            <div class="field"><label for="peNameNe">Product Name (NE)</label><input type="text" id="peNameNe" placeholder="Keep English name if same" /></div>
+            <div class="field"><label for="peBadgeNe">Badge (NE)</label><input type="text" id="peBadgeNe" placeholder="नयाँ / Offer" /></div>
+            <div class="field"><label for="peShortNe">Short Description (NE)</label><textarea id="peShortNe" rows="2"></textarea></div>
+            <div class="field"><label for="peDescNe">Full Description (NE)</label><textarea id="peDescNe" rows="3"></textarea></div>
+          </div>
+        </div>
+
+        <div class="specs-editor-block">
+          <div class="card-head-inline" style="margin-bottom: 8px;">
+            <label style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-secondary);">Specifications Table</label>
+            <button type="button" class="btn btn-outline btn-sm" id="addSpecRowBtn">+ Add Spec</button>
+          </div>
+          <div class="specs-rows" id="peSpecsRows"></div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" id="cancelProductEditorBtn">Cancel</button>
+          <button type="submit" class="btn btn-dark">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <script src="data.js?v=5"></script>
+  <script src="admin.js?v=1"></script>
+</body>
+</html>
